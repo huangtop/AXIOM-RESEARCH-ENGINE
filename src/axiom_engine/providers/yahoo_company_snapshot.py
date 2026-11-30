@@ -68,6 +68,8 @@ class YahooCompanySnapshot:
     estimate_metadata: dict[str, object] | None = None
     annual_estimates: dict[str, object] | None = None
     current_fiscal_year: int | None = None
+    split_event: dict[str, object] | None = None
+    listing_date: str | None = None
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)
@@ -99,6 +101,9 @@ class YahooCompanyRefreshReport:
 
 class YFinanceCompanyInfoFetcher:
     """Collect Yahoo endpoints independently so one unavailable endpoint is non-fatal."""
+
+    # Corporate actions must not wait for the 30-day fundamentals TTL.
+    max_cache_age_days = 1
 
     def company_info(self, symbol: str) -> Mapping[str, object]:
         try:
@@ -362,7 +367,17 @@ def refresh_yahoo_company_snapshots(
     pending: list[str] = []
     skipped = 0
     for symbol in normalized:
-        if not force and cache.is_fresh(symbol, now=current):
+        fresh = cache.is_fresh(symbol, now=current)
+        max_age = getattr(fetcher, "max_cache_age_days", None)
+        if fresh and max_age is not None:
+            cached = cache.read_symbol(symbol)
+            fetched = datetime.fromisoformat(str(cached.get("fetched_at") or cached["last_refresh"]))
+            fresh = (
+                "split_event" in cached
+                and "listing_date" in cached
+                and current - fetched < timedelta(days=max_age)
+            )
+        if not force and fresh:
             skipped += 1
         else:
             pending.append(symbol)
@@ -562,6 +577,8 @@ def snapshot_and_diagnostic_from_info(
         previous_close=_decimal_text(previous_close),
         estimate_metadata=_build_estimate_metadata(selected_sources),
         annual_estimates=_build_annual_estimates(earnings, revenue_estimate),
+        split_event=_split_event(info, fetched_at),
+        listing_date=_listing_date(info, fetched_at),
         current_fiscal_year=(
             _fiscal_year(info.get("nextFiscalYearEnd"))
             or _fiscal_year(calendar.get("nextFiscalYearEnd"))
@@ -578,6 +595,8 @@ def snapshot_and_diagnostic_from_info(
         "revenue_ttm": sources["revenue_ttm"],
         "summary": sources["summary"],
         "confidence": confidence,
+        "split_event": snapshot.split_event,
+        "listing_date": snapshot.listing_date,
     }
     endpoint_errors = info.get("__endpoint_errors__")
     if isinstance(endpoint_errors, Mapping) and endpoint_errors:
@@ -880,3 +899,31 @@ def _divide_decimal(numerator: object, denominator: object) -> Decimal | None:
     if denominator_decimal == 0:
         return None
     return Decimal(numerator_text) / denominator_decimal
+
+
+def _split_event(info: Mapping[str, object], fetched_at: datetime) -> dict[str, object] | None:
+    """Yahoo's latest split uses new shares : old shares, including reverse splits."""
+    try:
+        numerator, denominator = str(info.get("lastSplitFactor", "")).split(":")
+        factor = Decimal(numerator) / Decimal(denominator)
+        effective = datetime.fromtimestamp(int(info["lastSplitDate"]), tz=timezone.utc).date()
+        if not factor.is_finite() or factor <= 0 or factor == 1 or effective > fetched_at.date():
+            return None
+    except (ValueError, TypeError, KeyError, ArithmeticError, OSError, OverflowError):
+        return None
+    return {"effective_date": effective.isoformat(), "factor": format(factor, "f"),
+            "source": "yahoo.info.lastSplitFactor/lastSplitDate"}
+
+
+def _listing_date(info: Mapping[str, object], fetched_at: datetime) -> str | None:
+    try:
+        timestamp = info.get("firstTradeDateEpochUtc")
+        if timestamp is None:
+            milliseconds = int(info["firstTradeDateMilliseconds"])
+            timestamp = milliseconds // 1000
+        first_trade = datetime.fromtimestamp(
+            int(timestamp), tz=timezone.utc
+        ).date()
+    except (ValueError, TypeError, KeyError, OSError, OverflowError):
+        return None
+    return first_trade.isoformat() if first_trade <= fetched_at.date() else None

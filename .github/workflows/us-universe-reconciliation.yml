@@ -1,9 +1,12 @@
-name: Semiannual US Universe Reconciliation
+name: Weekly US Universe Reconciliation
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15 9 5 1,7 *"
+    # Reconcile official Nasdaq Trader and SEC listings before Thursday's
+    # Yahoo estimate refresh so newly listed companies enter its missing-data
+    # worklist without a separately maintained IPO feed.
+    - cron: "15 9 * * 3"
 
 permissions:
   contents: write

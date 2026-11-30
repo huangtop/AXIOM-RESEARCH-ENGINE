@@ -174,13 +174,19 @@ def build_research_eligibility(
         for row in identity["companies"]
         if row.get("company_id")
     }
+    knowledge_by_company = {
+        str(row["company_id"]): row
+        for row in knowledge_payload["records"]
+        if row.get("company_id") in canonical_company_ids
+    }
     weights = policy["score_weights"]
     thresholds = policy["decisions"]
     records: list[dict[str, Any]] = []
-    for source in knowledge_payload["records"]:
-        company_id = str(source["company_id"])
-        if company_id not in canonical_company_ids:
-            continue
+    for company_id in sorted(canonical_company_ids):
+        source = knowledge_by_company.get(
+            company_id,
+            {"company_id": company_id, "status": "unavailable", "knowledge": []},
+        )
         knowledge = list(source.get("knowledge") or [])
         scores = {
             dimension: _max_score(knowledge, dimension)

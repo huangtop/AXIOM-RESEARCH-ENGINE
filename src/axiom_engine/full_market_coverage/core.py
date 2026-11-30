@@ -7,8 +7,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 from urllib.parse import quote
-from zipfile import BadZipFile, ZipFile
 
+from axiom_engine.corporate_action_basis import reconcile_corporate_action_basis
 from axiom_engine.coverage_policy import CoveragePolicyService
 from axiom_engine.market_price_cache import market_rows, unpack_market_row
 from axiom_engine.unified_valuation import build_unified_valuation
@@ -230,8 +230,6 @@ def _retired_dual_fy_legacy_models(snapshot: Mapping[str, Any], financials: Mapp
             if candidate > 0:
                 dcf_value = candidate
     out = {}
-    normalized_peg_growth = num(snapshot.get("normalized_peg_growth"))
-    normalized_peg_growth_basis = snapshot.get("normalized_peg_growth_basis")
     for basis in ("CURRENT_FY", "NEXT_FY"):
         row = annual.get(basis) or {}
         eps = num(row.get("eps"))
@@ -941,6 +939,10 @@ def build_full_market_coverage(
                     ),
                 )
 
+        corporate_action_diagnostic = reconcile_corporate_action_basis(
+            fin, snapshot_row
+        )
+
         net_income = _number((latest_fin.get("net_income") or {}).get("value"))
         shares = _number(fin["diluted_shares_outstanding"].get("value"))
         eps_ids = (
@@ -1244,6 +1246,7 @@ def build_full_market_coverage(
             "status": status,
             "market": market,
             "financials": fin,
+            "corporate_action_basis": corporate_action_diagnostic,
             "financial_history": _quarterly_history(
                 _load(
                     (root / quarterly_financial_path).parent

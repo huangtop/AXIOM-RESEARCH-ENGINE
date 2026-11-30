@@ -3,13 +3,13 @@
   "version": "V031V.2",
   "generated_at": "2026-07-31T10:56:50.483857+00:00",
   "summary": {
-    "registry_company_count": 6464,
-    "registry_security_count": 7451,
-    "valuation_company_count": 5851,
+    "registry_company_count": 6465,
+    "registry_security_count": 7452,
+    "valuation_company_count": 5852,
     "excluded_company_count": 613,
     "instrument_type_counts": {
       "commodity_trust": 1,
-      "common_or_ordinary_equity": 6027,
+      "common_or_ordinary_equity": 6028,
       "investment_fund": 32,
       "preferred_stock": 477,
       "subscription_right": 131,
@@ -59716,6 +59716,42 @@
       "excluded_security_ids": [
         "security:NYSE-YCY.W"
       ]
+    },
+    {
+      "company_id": "company:US-CIK0001898722",
+      "valuation_scope_status": "included",
+      "reason_code": "COMMON_OR_ORDINARY_EQUITY_PRESENT",
+      "eligible_security_ids": [
+        "security:NYSE-AMERICAN-MDRN"
+      ],
+      "excluded_security_ids": []
+    },
+    {
+      "company_id": "company:US-CIK0001907709",
+      "valuation_scope_status": "included",
+      "reason_code": "COMMON_OR_ORDINARY_EQUITY_PRESENT",
+      "eligible_security_ids": [
+        "security:NYSE-VVVV"
+      ],
+      "excluded_security_ids": []
+    },
+    {
+      "company_id": "company:US-CIK0002130357",
+      "valuation_scope_status": "included",
+      "reason_code": "COMMON_OR_ORDINARY_EQUITY_PRESENT",
+      "eligible_security_ids": [
+        "security:NASDAQ-ANT"
+      ],
+      "excluded_security_ids": []
+    },
+    {
+      "company_id": "company:US-CIK0002145089",
+      "valuation_scope_status": "included",
+      "reason_code": "COMMON_OR_ORDINARY_EQUITY_PRESENT",
+      "eligible_security_ids": [
+        "security:NASDAQ-WWB"
+      ],
+      "excluded_security_ids": []
     }
   ],
   "securities": [
@@ -156021,6 +156057,58 @@
         "nasdaq_trader:otherlisted",
         "sec:company_tickers"
       ]
+    },
+    {
+      "security_id": "security:NASDAQ-ANT",
+      "company_id": "company:US-CIK0002130357",
+      "ticker": "ANT",
+      "exchange": "NASDAQ",
+      "instrument_type": "common_or_ordinary_equity",
+      "valuation_eligible": true,
+      "reason_code": "NO_NON_COMMON_INSTRUMENT_SIGNAL",
+      "source_record_ids": [
+        "nasdaq_trader:nasdaqlisted",
+        "sec:company_tickers"
+      ]
+    },
+    {
+      "security_id": "security:NASDAQ-WWB",
+      "company_id": "company:US-CIK0002145089",
+      "ticker": "WWB",
+      "exchange": "NASDAQ",
+      "instrument_type": "common_or_ordinary_equity",
+      "valuation_eligible": true,
+      "reason_code": "NO_NON_COMMON_INSTRUMENT_SIGNAL",
+      "source_record_ids": [
+        "nasdaq_trader:nasdaqlisted",
+        "sec:company_tickers"
+      ]
+    },
+    {
+      "security_id": "security:NYSE-AMERICAN-MDRN",
+      "company_id": "company:US-CIK0001898722",
+      "ticker": "MDRN",
+      "exchange": "NYSE_AMERICAN",
+      "instrument_type": "common_or_ordinary_equity",
+      "valuation_eligible": true,
+      "reason_code": "NO_NON_COMMON_INSTRUMENT_SIGNAL",
+      "source_record_ids": [
+        "nasdaq_trader:otherlisted",
+        "sec:company_tickers"
+      ]
+    },
+    {
+      "security_id": "security:NYSE-VVVV",
+      "company_id": "company:US-CIK0001907709",
+      "ticker": "VVVV",
+      "exchange": "NYSE",
+      "instrument_type": "common_or_ordinary_equity",
+      "valuation_eligible": true,
+      "reason_code": "NO_NON_COMMON_INSTRUMENT_SIGNAL",
+      "source_record_ids": [
+        "nasdaq_trader:otherlisted",
+        "sec:company_tickers"
+      ]
     }
   ],
   "indexes": {
@@ -162488,7 +162576,11 @@
       "company:US-NYSE-XRN~24~A": 6460,
       "company:US-NYSE-XRN~24~B": 6461,
       "company:US-NYSE-YCY.U": 6462,
-      "company:US-NYSE-YCY.W": 6463
+      "company:US-NYSE-YCY.W": 6463,
+      "company:US-CIK0001898722": 6464,
+      "company:US-CIK0001907709": 6465,
+      "company:US-CIK0002130357": 6466,
+      "company:US-CIK0002145089": 6467
     },
     "security_id_to_position": {
       "security:NASDAQ-AACB": 0,
@@ -169941,7 +170033,11 @@
       "security:NYSE-ZTR": 7447,
       "security:NYSE-ZTS": 7448,
       "security:NYSE-ZVIA": 7449,
-      "security:NYSE-ZWS": 7450
+      "security:NYSE-ZWS": 7450,
+      "security:NASDAQ-ANT": 7451,
+      "security:NASDAQ-WWB": 7452,
+      "security:NYSE-AMERICAN-MDRN": 7453,
+      "security:NYSE-VVVV": 7454
     }
   }
 }
