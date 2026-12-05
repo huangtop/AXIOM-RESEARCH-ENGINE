@@ -1,0 +1,155 @@
+{
+  "schema_version": "canonical-company-overview.v031c.6",
+  "company_id": "company:US-CIK0002011053",
+  "ticker": "POWB",
+  "ticker_aliases": [
+    "POWB"
+  ],
+  "display_name": "PowerBank Corporation",
+  "status": "awaiting_business_evidence",
+  "official_industry": {
+    "classification_id": "classification:SEC-SIC-0002011053-1700",
+    "scheme": "SEC_SIC",
+    "code": "1700",
+    "label": "Construction - Special Trade Contractors",
+    "authority": "U.S. Securities and Exchange Commission",
+    "observed_at": "2026-12-05T10:18:46.603635+00:00",
+    "provenance_ids": [
+      "provenance:SEC-SUBMISSIONS-0002011053-610ed74b1e8da124"
+    ]
+  },
+  "primary_business": {
+    "status": "official_only",
+    "taxonomy_layer": "primary_business",
+    "classification_source": "SEC_SIC",
+    "division": {
+      "id": "construction",
+      "name": "Construction"
+    },
+    "category": {
+      "id": "construction",
+      "name": "Construction",
+      "source": "SEC_SIC",
+      "source_code": "1700"
+    },
+    "category_evidence_status": "official_only",
+    "industry": {
+      "classification_id": "classification:SEC-SIC-0002011053-1700",
+      "scheme": "SEC_SIC",
+      "code": "1700",
+      "label": "Construction - Special Trade Contractors",
+      "authority": "U.S. Securities and Exchange Commission",
+      "observed_at": "2026-08-19T10:24:45.834543+00:00",
+      "provenance_ids": [
+        "provenance:SEC-SUBMISSIONS-0002011053-a46f1f8748c447d3"
+      ]
+    },
+    "offering_roles": [],
+    "offering_evidence_count": 0,
+    "offering_evidence": []
+  },
+  "primary_business_lock": {
+    "status": "locked",
+    "update_mode": "manual_reclassification_only",
+    "classification_scope": "primary_business",
+    "classification_source": "SEC_SIC"
+  },
+  "market_classification": {
+    "status": "classified",
+    "taxonomy_layer": "primary_business",
+    "lock_status": "locked",
+    "update_mode": "manual_reclassification_only",
+    "division": {
+      "id": "construction",
+      "name": "Construction"
+    },
+    "category": {
+      "id": "construction",
+      "name": "Construction",
+      "source": "SEC_SIC",
+      "source_code": "1700"
+    },
+    "industry": {
+      "classification_id": "classification:SEC-SIC-0002011053-1700",
+      "scheme": "SEC_SIC",
+      "code": "1700",
+      "label": "Construction - Special Trade Contractors",
+      "authority": "U.S. Securities and Exchange Commission",
+      "observed_at": "2026-08-19T10:24:45.834543+00:00",
+      "provenance_ids": [
+        "provenance:SEC-SUBMISSIONS-0002011053-a46f1f8748c447d3"
+      ]
+    }
+  },
+  "thematic_classification": {
+    "status": "unclassified",
+    "taxonomy_layer": "axiom_theme_sector",
+    "reason_code": "SEC_BUSINESS_EVIDENCE_PENDING"
+  },
+  "routing": {
+    "status": "routed",
+    "source": "locked_primary_business",
+    "primary_business_category_id": "construction",
+    "thematic": {
+      "status": "evidence_required",
+      "domain": "industrial",
+      "requires_thematic_evidence": true,
+      "auto_publish_from_primary_business": false,
+      "reason_code": "PRIMARY_BUSINESS_IS_GATE_NOT_THEME_EVIDENCE"
+    },
+    "valuation": {
+      "status": "routed",
+      "archetype": "asset_heavy_operating_company",
+      "preferred_model_families": [
+        "enterprise_operations",
+        "forward_earnings",
+        "balance_sheet"
+      ],
+      "deprioritized_model_families": [
+        "event_probability"
+      ],
+      "reason_code": "LOCKED_PRIMARY_BUSINESS_ASSET_HEAVY"
+    }
+  },
+  "primary_business_shadow_candidate": {
+    "status": "official_only",
+    "taxonomy_layer": "primary_business",
+    "classification_source": "SEC_SIC",
+    "division": {
+      "id": "construction",
+      "name": "Construction"
+    },
+    "category": {
+      "id": "construction",
+      "name": "Construction",
+      "source": "SEC_SIC",
+      "source_code": "1700"
+    },
+    "category_evidence_status": "official_only",
+    "industry": {
+      "classification_id": "classification:SEC-SIC-0002011053-1700",
+      "scheme": "SEC_SIC",
+      "code": "1700",
+      "label": "Construction - Special Trade Contractors",
+      "authority": "U.S. Securities and Exchange Commission",
+      "observed_at": "2026-12-05T10:18:46.603635+00:00",
+      "provenance_ids": [
+        "provenance:SEC-SUBMISSIONS-0002011053-610ed74b1e8da124"
+      ]
+    },
+    "offering_roles": [],
+    "offering_evidence_count": 0,
+    "offering_evidence": []
+  },
+  "path": {
+    "theme": null,
+    "sector": null,
+    "company": {
+      "company_id": "company:US-CIK0002011053",
+      "ticker": "POWB",
+      "display_name": "PowerBank Corporation"
+    }
+  },
+  "evidence": [],
+  "reason_code": "SEC_BUSINESS_EVIDENCE_PENDING"
+}

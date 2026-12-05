@@ -6,16 +6,16 @@
     "SYM"
   ],
   "display_name": "Symbotic Inc.",
-  "status": "evidence_available_unclassified",
+  "status": "classified",
   "official_industry": {
     "classification_id": "classification:SEC-SIC-0001837240-3569",
     "scheme": "SEC_SIC",
     "code": "3569",
     "label": "General Industrial Machinery & Equipment, NEC",
     "authority": "U.S. Securities and Exchange Commission",
-    "observed_at": "2026-08-20T10:25:11.237289+00:00",
+    "observed_at": "2026-12-05T10:18:46.603635+00:00",
     "provenance_ids": [
-      "provenance:SEC-SUBMISSIONS-0001837240-d9c08d24a0a1f60b"
+      "provenance:SEC-SUBMISSIONS-0001837240-f9c85886a42859ad"
     ]
   },
   "primary_business": {
@@ -219,9 +219,9 @@
     }
   },
   "thematic_classification": {
-    "status": "unclassified",
+    "status": "classified",
     "taxonomy_layer": "axiom_theme_sector",
-    "reason_code": "NO_EVIDENCE_SUPPORTED_THEME_SECTOR_PATH"
+    "reason_code": null
   },
   "routing": {
     "status": "routed",
@@ -269,9 +269,9 @@
       "code": "3569",
       "label": "General Industrial Machinery & Equipment, NEC",
       "authority": "U.S. Securities and Exchange Commission",
-      "observed_at": "2026-08-20T10:25:11.237289+00:00",
+      "observed_at": "2026-12-05T10:18:46.603635+00:00",
       "provenance_ids": [
-        "provenance:SEC-SUBMISSIONS-0001837240-d9c08d24a0a1f60b"
+        "provenance:SEC-SUBMISSIONS-0001837240-f9c85886a42859ad"
       ]
     },
     "offering_roles": [
@@ -420,13 +420,13 @@
       "id": "theme:robotics",
       "name": "Robotics",
       "display_name_zh_tw": "機器人",
-      "confidence": 0.5122
+      "confidence": 1.0
     },
     "sector": {
-      "id": "sector:robotics_automation",
-      "name": "Robotics and Automation",
-      "display_name_zh_tw": "機器人與自動化",
-      "confidence": 0.528
+      "id": "sector:physical_ai_systems",
+      "name": "Physical AI Systems",
+      "display_name_zh_tw": "實體人工智慧系統",
+      "confidence": 1.0
     },
     "company": {
       "company_id": "company:US-CIK0001837240",
@@ -443,5 +443,10 @@
       "text_sha256": "20fe0795732b75a19a9d121bbdb37cf56e8047b08b3352af516d702d43744fd8"
     }
   ],
-  "reason_code": "NO_EVIDENCE_SUPPORTED_THEME_SECTOR_PATH"
+  "classification_source": "curated_core_override",
+  "reason_code": null,
+  "classification_lock": {
+    "status": "locked",
+    "update_mode": "manual_override_only"
+  }
 }

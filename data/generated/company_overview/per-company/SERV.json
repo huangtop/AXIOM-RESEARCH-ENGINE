@@ -6,16 +6,16 @@
     "SERV"
   ],
   "display_name": "Serve Robotics Inc.",
-  "status": "evidence_available_unclassified",
+  "status": "classified",
   "official_industry": {
     "classification_id": "classification:SEC-SIC-0001832483-3569",
     "scheme": "SEC_SIC",
     "code": "3569",
     "label": "General Industrial Machinery & Equipment, NEC",
     "authority": "U.S. Securities and Exchange Commission",
-    "observed_at": "2026-08-20T10:25:11.237289+00:00",
+    "observed_at": "2026-12-05T10:18:46.603635+00:00",
     "provenance_ids": [
-      "provenance:SEC-SUBMISSIONS-0001832483-d6b795efd985a020"
+      "provenance:SEC-SUBMISSIONS-0001832483-c6d3249febabdc19"
     ]
   },
   "primary_business": {
@@ -218,9 +218,9 @@
     }
   },
   "thematic_classification": {
-    "status": "unclassified",
+    "status": "classified",
     "taxonomy_layer": "axiom_theme_sector",
-    "reason_code": "NO_EVIDENCE_SUPPORTED_THEME_SECTOR_PATH"
+    "reason_code": null
   },
   "routing": {
     "status": "routed",
@@ -268,9 +268,9 @@
       "code": "3569",
       "label": "General Industrial Machinery & Equipment, NEC",
       "authority": "U.S. Securities and Exchange Commission",
-      "observed_at": "2026-08-20T10:25:11.237289+00:00",
+      "observed_at": "2026-12-05T10:18:46.603635+00:00",
       "provenance_ids": [
-        "provenance:SEC-SUBMISSIONS-0001832483-d6b795efd985a020"
+        "provenance:SEC-SUBMISSIONS-0001832483-c6d3249febabdc19"
       ]
     },
     "offering_roles": [
@@ -415,16 +415,16 @@
   },
   "path": {
     "theme": {
-      "id": "theme:ai_infrastructure",
-      "name": "AI Infrastructure",
-      "display_name_zh_tw": "人工智慧與核心科技",
-      "confidence": 0.5626
+      "id": "theme:robotics",
+      "name": "Robotics",
+      "display_name_zh_tw": "機器人",
+      "confidence": 1.0
     },
     "sector": {
-      "id": "sector:ai_compute",
-      "name": "AI Compute",
-      "display_name_zh_tw": "AI 核心算力",
-      "confidence": 0.5922
+      "id": "sector:physical_ai_systems",
+      "name": "Physical AI Systems",
+      "display_name_zh_tw": "實體人工智慧系統",
+      "confidence": 1.0
     },
     "company": {
       "company_id": "company:US-CIK0001832483",
@@ -441,5 +441,10 @@
       "text_sha256": "0fd88e0a8e13d32e16c568fd29f74e3a04a9b4987d6cf1a8ca47a223d8396531"
     }
   ],
-  "reason_code": "NO_EVIDENCE_SUPPORTED_THEME_SECTOR_PATH"
+  "classification_source": "curated_core_override",
+  "reason_code": null,
+  "classification_lock": {
+    "status": "locked",
+    "update_mode": "manual_override_only"
+  }
 }

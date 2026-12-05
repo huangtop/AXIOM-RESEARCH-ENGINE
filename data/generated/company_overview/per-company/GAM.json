@@ -7,33 +7,79 @@
   ],
   "display_name": "General American Investors, Inc. Common Stock",
   "status": "awaiting_business_evidence",
-  "official_industry": null,
+  "official_industry": {
+    "classification_id": "classification:SEC-SIC-0000040417-0000",
+    "scheme": "SEC_SIC",
+    "code": "0000",
+    "label": null,
+    "authority": "U.S. Securities and Exchange Commission",
+    "observed_at": "2026-12-05T10:18:46.603635+00:00",
+    "provenance_ids": [
+      "provenance:SEC-SUBMISSIONS-0000040417-20dd3aa33d6609bb"
+    ]
+  },
   "primary_business": {
-    "status": "unavailable",
+    "status": "official_only",
     "taxonomy_layer": "primary_business",
-    "classification_source": null,
-    "division": null,
-    "category": null,
-    "category_evidence_status": "unavailable",
-    "industry": null,
+    "classification_source": "SEC_SIC",
+    "division": {
+      "id": "other_or_unclassified",
+      "name": "Other or Unclassified"
+    },
+    "category": {
+      "id": "other_or_unclassified",
+      "name": "Other or Unclassified",
+      "source": "SEC_SIC",
+      "source_code": "0000"
+    },
+    "category_evidence_status": "official_only",
+    "industry": {
+      "classification_id": "classification:SEC-SIC-0000040417-0000",
+      "scheme": "SEC_SIC",
+      "code": "0000",
+      "label": null,
+      "authority": "U.S. Securities and Exchange Commission",
+      "observed_at": "2026-12-05T10:18:46.603635+00:00",
+      "provenance_ids": [
+        "provenance:SEC-SUBMISSIONS-0000040417-20dd3aa33d6609bb"
+      ]
+    },
     "offering_roles": [],
     "offering_evidence_count": 0,
     "offering_evidence": []
   },
   "primary_business_lock": {
-    "status": "unlocked",
-    "update_mode": "automatic_when_evidence_available",
+    "status": "locked",
+    "update_mode": "manual_reclassification_only",
     "classification_scope": "primary_business",
-    "classification_source": null
+    "classification_source": "SEC_SIC"
   },
   "market_classification": {
-    "status": "pending",
+    "status": "classified",
     "taxonomy_layer": "primary_business",
-    "lock_status": "unlocked",
-    "update_mode": "automatic_when_evidence_available",
-    "division": null,
-    "category": null,
-    "industry": null
+    "lock_status": "locked",
+    "update_mode": "manual_reclassification_only",
+    "division": {
+      "id": "other_or_unclassified",
+      "name": "Other or Unclassified"
+    },
+    "category": {
+      "id": "other_or_unclassified",
+      "name": "Other or Unclassified",
+      "source": "SEC_SIC",
+      "source_code": "0000"
+    },
+    "industry": {
+      "classification_id": "classification:SEC-SIC-0000040417-0000",
+      "scheme": "SEC_SIC",
+      "code": "0000",
+      "label": null,
+      "authority": "U.S. Securities and Exchange Commission",
+      "observed_at": "2026-12-05T10:18:46.603635+00:00",
+      "provenance_ids": [
+        "provenance:SEC-SUBMISSIONS-0000040417-20dd3aa33d6609bb"
+      ]
+    }
   },
   "thematic_classification": {
     "status": "unclassified",
@@ -41,19 +87,28 @@
     "reason_code": "SEC_BUSINESS_EVIDENCE_PENDING"
   },
   "routing": {
-    "status": "pending_primary_business",
-    "source": null,
+    "status": "routed",
+    "source": "locked_primary_business",
+    "primary_business_category_id": "other_or_unclassified",
     "thematic": {
-      "status": "pending_primary_business",
-      "domain": null,
+      "status": "evidence_required",
+      "domain": "general_business",
       "requires_thematic_evidence": true,
-      "auto_publish_from_primary_business": false
+      "auto_publish_from_primary_business": false,
+      "reason_code": "PRIMARY_BUSINESS_IS_GATE_NOT_THEME_EVIDENCE"
     },
     "valuation": {
-      "status": "pending_primary_business",
-      "archetype": null,
-      "preferred_model_families": [],
-      "deprioritized_model_families": []
+      "status": "routed",
+      "archetype": "general_operating_company",
+      "preferred_model_families": [
+        "forward_earnings",
+        "enterprise_operations",
+        "forward_revenue"
+      ],
+      "deprioritized_model_families": [
+        "event_probability"
+      ],
+      "reason_code": "LOCKED_PRIMARY_BUSINESS_GENERAL_OPERATING"
     }
   },
   "path": {

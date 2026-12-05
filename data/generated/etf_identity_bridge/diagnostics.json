@@ -1,31 +1,31 @@
 {
   "schema_version": "etf-security-identity-diagnostics.v031e.1",
   "version": "V031E.1B",
-  "generated_at": "2026-12-01T00:05:18.200057+00:00",
+  "generated_at": "2026-12-05T14:27:51.903271+00:00",
   "source_snapshot": {
-    "snapshot_id": "20261130110802-cc0609824308",
-    "provider_generated_at": "2026-11-30T11:08:02.757680+00:00",
-    "holdings_index_sha256": "0a99f7bb3810f5eeb19dc61df9a644c34ff51bac930893408a43a8f6b3a5693c",
+    "snapshot_id": "20261204225835-1c2fc7904e31",
+    "provider_generated_at": "2026-12-04T22:58:35.450138+00:00",
+    "holdings_index_sha256": "0e44e8359885e314cd587dac169ae7d47fb8f1706e0e0fdd240c3d1d732c673c",
     "holdings_coverage": "top_holdings_only"
   },
   "summary": {
-    "holding_symbol_count": 1527,
-    "resolved_symbol_count": 716,
-    "unresolved_symbol_count": 811,
-    "resolved_company_count": 715,
-    "resolved_exposure_count": 3549,
-    "unresolved_exposure_count": 3026,
+    "holding_symbol_count": 1585,
+    "resolved_symbol_count": 758,
+    "unresolved_symbol_count": 827,
+    "resolved_company_count": 757,
+    "resolved_exposure_count": 3586,
+    "unresolved_exposure_count": 3035,
     "status_counts": {
       "resolved_alias": 3,
-      "resolved_exact": 713,
-      "unresolved": 323,
-      "unsupported_market": 488
+      "resolved_exact": 755,
+      "unresolved": 320,
+      "unsupported_market": 507
     },
     "reason_code_counts": {
       "CLASS_SHARE_PUNCTUATION_NORMALIZED": 3,
-      "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY": 488,
-      "SECURITY_IDENTITY_NOT_FOUND": 323,
-      "UNIQUE_ACTIVE_COMMON_EQUITY_MATCH": 713
+      "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY": 507,
+      "SECURITY_IDENTITY_NOT_FOUND": 320,
+      "UNIQUE_ACTIVE_COMMON_EQUITY_MATCH": 755
     },
     "name_based_matching_used": false,
     "valuation_readiness_consumed": false
@@ -72,7 +72,6 @@
         "US-BCEM",
         "US-BKEM",
         "US-BREE",
-        "US-CHAT",
         "US-CHPS",
         "US-DBEM",
         "US-DEHP",
@@ -83,18 +82,16 @@
         "US-DMXU",
         "US-DRAM",
         "US-EEMO",
-        "US-EEMV",
         "US-EEMX",
         "US-EFFE",
         "US-EMC",
         "US-EMCR",
         "US-EMCS",
-        "US-EMES",
         "US-EMGF",
         "US-EMM",
         "US-EMMF",
         "US-ENHE",
-        "US-EQLT",
+        "US-FAI",
         "US-FDEM",
         "US-FEMR",
         "US-FFEM",
@@ -105,15 +102,14 @@
         "US-GSEE",
         "US-IEMG",
         "US-IGPT",
+        "US-ISMH",
         "US-IXUS",
         "US-JHEM",
         "US-KAIT",
         "US-KCHP",
-        "US-KEMQ",
         "US-KEMX",
         "US-MEM",
         "US-MEMX",
-        "US-MFEM",
         "US-NECK",
         "US-NTSE",
         "US-NUEM",
@@ -152,8 +148,7 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-MEM",
-        "US-MEMX"
+        "US-EQLT"
       ]
     },
     {
@@ -174,16 +169,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00908"
-      ]
-    },
-    {
-      "holding_symbol": "0020.HK",
-      "market_suffix": "HK",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-CQQQ"
       ]
     },
     {
@@ -239,7 +224,9 @@
         "TW-00639",
         "TW-00643",
         "TW-00643K",
-        "TW-00887"
+        "TW-00887",
+        "US-AICH",
+        "US-CCHP"
       ]
     },
     {
@@ -364,6 +351,7 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-DEM",
+        "US-EMMF",
         "US-MFEM"
       ]
     },
@@ -385,15 +373,14 @@
         "US-BKEM",
         "US-BREE",
         "US-CARZ",
+        "US-CHPS",
         "US-DBEM",
         "US-DEXC",
         "US-DFEM",
-        "US-DFEV",
         "US-DFSE",
         "US-DMXU",
         "US-DRAM",
         "US-EEMO",
-        "US-EEMV",
         "US-EEMX",
         "US-EMCR",
         "US-EMCS",
@@ -403,6 +390,7 @@
         "US-EMSF",
         "US-ENHE",
         "US-EPEM",
+        "US-EQLT",
         "US-EVLU",
         "US-FDEM",
         "US-FEMR",
@@ -413,6 +401,7 @@
         "US-GEMQ",
         "US-GSEE",
         "US-IEMG",
+        "US-ISMH",
         "US-IXUS",
         "US-JHEM",
         "US-KAIT",
@@ -427,7 +416,6 @@
         "US-PXF",
         "US-QEMM",
         "US-QLVE",
-        "US-ROAM",
         "US-RWEM",
         "US-SCHF",
         "US-STXE",
@@ -452,17 +440,13 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-BBEM",
-        "US-BKEM",
         "US-BREE",
-        "US-DBEM",
         "US-EEMO",
         "US-EEMV",
         "US-EEMX",
         "US-EMES",
         "US-FEMR",
         "US-GEM",
-        "US-GSEE",
         "US-IEMG",
         "US-QLVE",
         "US-STXE",
@@ -511,7 +495,6 @@
         "TW-00902",
         "TW-00920",
         "US-BATT",
-        "US-DRIV",
         "US-EEMV",
         "US-IDRV",
         "US-KARS",
@@ -529,13 +512,23 @@
       ]
     },
     {
-      "holding_symbol": "00752",
+      "holding_symbol": "00752.TW",
+      "market_suffix": "TW",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "TW-00753L"
+      ]
+    },
+    {
+      "holding_symbol": "007660 KS",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00753L"
+        "TW-00988A"
       ]
     },
     {
@@ -555,7 +548,6 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-BREE",
         "US-ROAM"
       ]
     },
@@ -589,11 +581,9 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00735",
-        "US-EEMO",
+        "US-KAIT",
         "US-KCHP",
-        "US-KEMX",
-        "US-MFEM",
-        "US-NUEM"
+        "US-MFEM"
       ]
     },
     {
@@ -629,6 +619,8 @@
         "US-DFSE",
         "US-DVYE",
         "US-EEMX",
+        "US-EFFE",
+        "US-EMCR",
         "US-EMCS",
         "US-EMGF",
         "US-ENHE",
@@ -643,6 +635,7 @@
         "US-JHEM",
         "US-JPEM",
         "US-MEM",
+        "US-MFEM",
         "US-NTSE",
         "US-NUEM",
         "US-PXH",
@@ -661,8 +654,7 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00882",
-        "US-EMOP"
+        "TW-00882"
       ]
     },
     {
@@ -674,8 +666,6 @@
       "source_etf_ids": [
         "TW-00700",
         "US-BATT",
-        "US-FXI",
-        "US-IDRV",
         "US-KGRN"
       ]
     },
@@ -721,12 +711,12 @@
         "TW-00736",
         "TW-00752",
         "US-AFEM",
-        "US-AVSE",
         "US-DEM",
         "US-DFEV",
         "US-DVYE",
         "US-EEMV",
         "US-EMGF",
+        "US-EVLU",
         "US-FNDE",
         "US-FXI",
         "US-GEMQ",
@@ -751,16 +741,6 @@
       ]
     },
     {
-      "holding_symbol": "0175.HK",
-      "market_suffix": "HK",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-KARS"
-      ]
-    },
-    {
       "holding_symbol": "017800.KQ",
       "market_suffix": null,
       "status": "unresolved",
@@ -768,16 +748,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00964"
-      ]
-    },
-    {
-      "holding_symbol": "0189.HK",
-      "market_suffix": "HK",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-ECNS"
       ]
     },
     {
@@ -801,7 +771,9 @@
         "TW-00703",
         "TW-00752",
         "US-DEM",
-        "US-FXI"
+        "US-ENHE",
+        "US-FXI",
+        "US-TKNQ"
       ]
     },
     {
@@ -852,8 +824,7 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-EEMS",
-        "US-MEMX"
+        "US-EEMS"
       ]
     },
     {
@@ -863,7 +834,6 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-EFFE",
         "US-EMM"
       ]
     },
@@ -928,24 +898,23 @@
       ]
     },
     {
+      "holding_symbol": "0384.HK",
+      "market_suffix": "HK",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-ECNS"
+      ]
+    },
+    {
       "holding_symbol": "0388.HK",
       "market_suffix": "HK",
       "status": "unsupported_market",
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-EMC",
-        "US-EMES"
-      ]
-    },
-    {
-      "holding_symbol": "039030.KQ",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-KCHP"
+        "US-EMC"
       ]
     },
     {
@@ -997,7 +966,6 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-KAIT",
         "US-KCHP"
       ]
     },
@@ -1009,7 +977,8 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00902",
-        "US-IDRV"
+        "US-IDRV",
+        "US-TINY"
       ]
     },
     {
@@ -1095,7 +1064,6 @@
         "US-EMMF",
         "US-EMQQ",
         "US-ENHE",
-        "US-EPEM",
         "US-EQLT",
         "US-FEMR",
         "US-FFEM",
@@ -1108,7 +1076,6 @@
         "US-IXUS",
         "US-JHEM",
         "US-KEMQ",
-        "US-MEM",
         "US-NTSE",
         "US-NUEM",
         "US-PXH",
@@ -1131,6 +1098,7 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
+        "US-DTCR",
         "US-EDIV",
         "US-SRVR",
         "US-VPN"
@@ -1174,8 +1142,7 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-DEHP",
-        "US-DFSE",
-        "US-EQLT"
+        "US-DFSE"
       ]
     },
     {
@@ -1257,8 +1224,7 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00907",
-        "US-EDIV"
+        "TW-00907"
       ]
     },
     {
@@ -1363,8 +1329,7 @@
         "TW-00999A",
         "US-EEMO",
         "US-KEMX",
-        "US-MFEM",
-        "US-PEMX"
+        "US-MFEM"
       ]
     },
     {
@@ -1429,6 +1394,16 @@
         "TW-00713",
         "TW-00936",
         "TW-00985A"
+      ]
+    },
+    {
+      "holding_symbol": "1476.TW",
+      "market_suffix": "TW",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "TW-00991A"
       ]
     },
     {
@@ -1518,6 +1493,16 @@
       ]
     },
     {
+      "holding_symbol": "1698.HK",
+      "market_suffix": "HK",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-CQQQ"
+      ]
+    },
+    {
       "holding_symbol": "1717.TW",
       "market_suffix": "TW",
       "status": "unsupported_market",
@@ -1547,7 +1532,6 @@
         "TW-00700",
         "TW-00703",
         "TW-00752",
-        "US-EVLU",
         "US-FXI",
         "US-KARS"
       ]
@@ -1585,13 +1569,13 @@
       ]
     },
     {
-      "holding_symbol": "1888.HK",
+      "holding_symbol": "1879.HK",
       "market_suffix": "HK",
       "status": "unsupported_market",
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-CQQQ"
+        "US-PHOX"
       ]
     },
     {
@@ -1716,7 +1700,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00403A",
-        "US-AT",
         "US-ROBX"
       ]
     },
@@ -1741,7 +1724,6 @@
         "TW-00992A",
         "TW-00994A",
         "TW-00999A",
-        "US-EMMF",
         "US-EQLT"
       ]
     },
@@ -1774,6 +1756,7 @@
       "source_etf_ids": [
         "US-DEM",
         "US-EEMV",
+        "US-GEMQ",
         "US-QEMM",
         "US-ROAM"
       ]
@@ -1789,16 +1772,6 @@
       ]
     },
     {
-      "holding_symbol": "2290.SR",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-SDEM"
-      ]
-    },
-    {
       "holding_symbol": "2301.TW",
       "market_suffix": "TW",
       "status": "unsupported_market",
@@ -1808,7 +1781,8 @@
         "TW-00403A",
         "TW-00888",
         "TW-00896",
-        "TW-00952"
+        "TW-00952",
+        "TW-00981A"
       ]
     },
     {
@@ -1914,16 +1888,11 @@
         "US-DEHP",
         "US-EEMO",
         "US-EMCR",
-        "US-EMGF",
         "US-EMM",
-        "US-FRDM",
-        "US-GEM",
         "US-MFEM",
-        "US-NUEM",
         "US-QEMM",
         "US-RWEM",
-        "US-SCHE",
-        "US-SPEM",
+        "US-SPTE",
         "US-TEMX",
         "US-VEXC"
       ]
@@ -1938,6 +1907,7 @@
         "TW-00403A",
         "TW-0051",
         "TW-00981A",
+        "TW-00991A",
         "US-EEMS"
       ]
     },
@@ -1980,18 +1950,12 @@
         "TW-00982T",
         "TW-00985A",
         "TW-00991A",
-        "US-AIVC",
         "US-AVEM",
         "US-AVSE",
-        "US-BKEM",
         "US-BREE",
-        "US-DBEM",
         "US-DEM",
-        "US-DFEM",
         "US-DFEV",
         "US-DFSE",
-        "US-EEMX",
-        "US-EMC",
         "US-EMCR",
         "US-EMGF",
         "US-EMM",
@@ -2001,20 +1965,16 @@
         "US-FEMR",
         "US-FNDE",
         "US-FRDM",
-        "US-GSEE",
-        "US-IEMG",
         "US-JHEM",
-        "US-KEMX",
         "US-MEMX",
-        "US-MFEM",
         "US-PXH",
         "US-ROBO",
         "US-SCHE",
         "US-SPEM",
+        "US-STXE",
         "US-TLTE",
         "US-VEXC",
-        "US-VWO",
-        "US-XSOE"
+        "US-VWO"
       ]
     },
     {
@@ -2065,6 +2025,7 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00882",
+        "US-AVES",
         "US-RWEM"
       ]
     },
@@ -2140,6 +2101,7 @@
         "TW-00996A",
         "TW-00999A",
         "US-AFEM",
+        "US-AIVC",
         "US-ARTY",
         "US-AVEM",
         "US-AVSE",
@@ -2200,7 +2162,6 @@
         "US-STXE",
         "US-TEMR",
         "US-TEMX",
-        "US-TINY",
         "US-TLTE",
         "US-VEM",
         "US-VEU",
@@ -2229,8 +2190,7 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00947",
-        "US-AVEE",
-        "US-DEXC"
+        "US-AVEE"
       ]
     },
     {
@@ -2265,7 +2225,10 @@
         "TW-00991A",
         "TW-00992A",
         "TW-00999A",
-        "US-EQLT"
+        "US-EFFE",
+        "US-EQLT",
+        "US-KEMX",
+        "US-MTAW"
       ]
     },
     {
@@ -2280,8 +2243,7 @@
         "TW-00943",
         "TW-00944",
         "TW-00946",
-        "TW-00961",
-        "US-VEM"
+        "TW-00961"
       ]
     },
     {
@@ -2318,8 +2280,7 @@
         "TW-009802",
         "TW-009803",
         "TW-009809",
-        "TW-00999A",
-        "US-EVLU"
+        "TW-00999A"
       ]
     },
     {
@@ -2500,6 +2461,7 @@
         "TW-00981A",
         "TW-00985A",
         "TW-00987A",
+        "TW-00988A",
         "TW-00991A",
         "TW-00992A",
         "TW-00993A",
@@ -2508,8 +2470,8 @@
         "TW-00996A",
         "TW-00999A",
         "US-DEHP",
-        "US-EMSF",
-        "US-QEMM"
+        "US-EEMO",
+        "US-EMSF"
       ]
     },
     {
@@ -2558,7 +2520,8 @@
         "TW-00730",
         "TW-00934",
         "TW-00940",
-        "TW-00991A"
+        "TW-00991A",
+        "US-EEMS"
       ]
     },
     {
@@ -2580,7 +2543,6 @@
         "TW-00984A",
         "TW-00985A",
         "TW-00991A",
-        "TW-00999A",
         "US-ACHP"
       ]
     },
@@ -2731,11 +2693,11 @@
         "US-EMC",
         "US-EMCR",
         "US-EMCS",
-        "US-EMES",
         "US-EMGF",
         "US-EMKT",
         "US-EMM",
         "US-EMMF",
+        "US-EMOP",
         "US-ENHE",
         "US-EPEM",
         "US-FDEM",
@@ -2747,16 +2709,17 @@
         "US-GSEE",
         "US-IEMG",
         "US-IGPT",
+        "US-ISMH",
         "US-JHEM",
         "US-JPEM",
         "US-KEMX",
-        "US-MEM",
         "US-MEMX",
         "US-MFEM",
         "US-NTSE",
         "US-PXH",
         "US-QEMM",
         "US-QLVE",
+        "US-RWEM",
         "US-SCHE",
         "US-SPEM",
         "US-SPTE",
@@ -2841,16 +2804,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00930"
-      ]
-    },
-    {
-      "holding_symbol": "2513.HK",
-      "market_suffix": "HK",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-AICH"
       ]
     },
     {
@@ -3000,7 +2953,10 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-HUMN"
+        "US-AT",
+        "US-BOTZ",
+        "US-HUMN",
+        "US-ROBT"
       ]
     },
     {
@@ -3067,7 +3023,6 @@
         "TW-00661",
         "TW-00951",
         "TW-00954",
-        "US-ACHP",
         "US-CPU",
         "US-EAFG"
       ]
@@ -3120,10 +3075,7 @@
         "TW-009804",
         "TW-009808",
         "TW-00991A",
-        "US-AVEM",
-        "US-AVES",
-        "US-DFEV",
-        "US-EMCS"
+        "US-AVES"
       ]
     },
     {
@@ -3187,7 +3139,6 @@
         "TW-00961",
         "TW-00980A",
         "TW-009816",
-        "TW-00991A",
         "TW-00999A"
       ]
     },
@@ -3209,9 +3160,7 @@
         "TW-009809",
         "TW-009816",
         "TW-00991A",
-        "TW-00999A",
-        "US-EMCS",
-        "US-OAEM"
+        "TW-00999A"
       ]
     },
     {
@@ -3232,7 +3181,6 @@
         "TW-00939",
         "TW-00961",
         "TW-009809",
-        "TW-00991A",
         "TW-00999A"
       ]
     },
@@ -3258,8 +3206,7 @@
         "TW-009809",
         "TW-009816",
         "TW-00991A",
-        "TW-00999A",
-        "US-AVES"
+        "TW-00999A"
       ]
     },
     {
@@ -3280,7 +3227,6 @@
         "TW-009802",
         "TW-00991A",
         "TW-00999A",
-        "US-EMCS",
         "US-OAEM"
       ]
     },
@@ -3323,7 +3269,6 @@
         "TW-00713",
         "TW-00900",
         "TW-00940",
-        "TW-00991A",
         "TW-00999A"
       ]
     },
@@ -3380,6 +3325,16 @@
       ]
     },
     {
+      "holding_symbol": "300274.SZ",
+      "market_suffix": "SZ",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-KGRN"
+      ]
+    },
+    {
       "holding_symbol": "300308.SZ",
       "market_suffix": "SZ",
       "status": "unsupported_market",
@@ -3393,6 +3348,7 @@
         "TW-00739",
         "TW-00877",
         "US-AICH",
+        "US-LUMA",
         "US-PHOX"
       ]
     },
@@ -3429,6 +3385,7 @@
         "TW-006207",
         "TW-00639",
         "TW-00877",
+        "US-LUMA",
         "US-PHOX"
       ]
     },
@@ -3439,7 +3396,18 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00783"
+        "TW-00783",
+        "US-CCHP"
+      ]
+    },
+    {
+      "holding_symbol": "300628.SZ",
+      "market_suffix": "SZ",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-EMDV"
       ]
     },
     {
@@ -3458,8 +3426,7 @@
         "TW-00893",
         "TW-00902",
         "US-BATT",
-        "US-KARS",
-        "US-KGRN"
+        "US-KARS"
       ]
     },
     {
@@ -3487,7 +3454,6 @@
         "TW-00921",
         "TW-009803",
         "TW-00980A",
-        "TW-00981A",
         "TW-00985A",
         "TW-00991A",
         "TW-00992A",
@@ -3546,8 +3512,10 @@
         "TW-00994A",
         "TW-00995A",
         "TW-00999A",
-        "US-GEMQ",
-        "US-KAIT"
+        "US-EMMF",
+        "US-EQLT",
+        "US-KAIT",
+        "US-NUEM"
       ]
     },
     {
@@ -3674,11 +3642,7 @@
         "TW-00994A",
         "TW-00995A",
         "TW-00997A",
-        "TW-00999A",
-        "US-AFEM",
-        "US-DEXC",
-        "US-DFEM",
-        "US-KAIT"
+        "TW-00999A"
       ]
     },
     {
@@ -3721,9 +3685,7 @@
         "TW-00980A",
         "TW-00985A",
         "TW-00999A",
-        "US-KAIT",
-        "US-LAZR",
-        "US-LUMA"
+        "US-LAZR"
       ]
     },
     {
@@ -3747,13 +3709,11 @@
         "TW-00913",
         "TW-00928",
         "TW-00936",
-        "TW-00981A",
         "TW-00982A",
         "TW-00985A",
         "TW-00991A",
         "US-AVEE",
-        "US-EEMS",
-        "US-LAZR"
+        "US-EEMS"
       ]
     },
     {
@@ -3797,6 +3757,7 @@
         "TW-0051",
         "TW-00904",
         "TW-00980A",
+        "TW-00981A",
         "TW-00985A",
         "TW-00991A",
         "TW-00993A",
@@ -3865,7 +3826,8 @@
         "TW-00961",
         "TW-00980A",
         "TW-00991A",
-        "TW-00999A"
+        "TW-00999A",
+        "US-EEMS"
       ]
     },
     {
@@ -3876,16 +3838,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00882"
-      ]
-    },
-    {
-      "holding_symbol": "3324.TWO",
-      "market_suffix": "TWO",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-KAIT"
       ]
     },
     {
@@ -3921,10 +3873,8 @@
         "TW-00993A",
         "TW-00994A",
         "TW-00996A",
-        "US-ARTY",
-        "US-QTUM",
-        "US-RBTX",
-        "US-THNQ"
+        "TW-00999A",
+        "US-QTUM"
       ]
     },
     {
@@ -3979,6 +3929,7 @@
         "TW-006201",
         "TW-00892",
         "TW-00980A",
+        "TW-00991A",
         "TW-00999A"
       ]
     },
@@ -4000,7 +3951,7 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00728",
-        "US-EMDV"
+        "TW-00981A"
       ]
     },
     {
@@ -4096,7 +4047,6 @@
         "US-CQQQ",
         "US-EMQQ",
         "US-FXI",
-        "US-JHEM",
         "US-KEMQ"
       ]
     },
@@ -4178,12 +4128,7 @@
         "TW-00995A",
         "US-DEHP",
         "US-EEMO",
-        "US-EMCR",
-        "US-EMKT",
-        "US-EMMF",
         "US-EPEM",
-        "US-JHEM",
-        "US-MEMX",
         "US-MFEM",
         "US-VEXC"
       ]
@@ -4232,8 +4177,17 @@
         "US-KEMX",
         "US-NUEM",
         "US-PEMX",
-        "US-TEMX",
-        "US-XSOE"
+        "US-TEMX"
+      ]
+    },
+    {
+      "holding_symbol": "403870.KQ",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-KCHP"
       ]
     },
     {
@@ -4257,7 +4211,8 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00941"
+        "TW-00941",
+        "US-KAIT"
       ]
     },
     {
@@ -4296,14 +4251,33 @@
       ]
     },
     {
+      "holding_symbol": "454910.KQ",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-HUMN"
+      ]
+    },
+    {
       "holding_symbol": "4551.TW",
       "market_suffix": "TW",
       "status": "unsupported_market",
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00981A",
-        "TW-00999A"
+        "TW-00981A"
+      ]
+    },
+    {
+      "holding_symbol": "4578.T",
+      "market_suffix": "T",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-RODM"
       ]
     },
     {
@@ -4395,6 +4369,16 @@
       ]
     },
     {
+      "holding_symbol": "5108.T",
+      "market_suffix": "T",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-AIVI"
+      ]
+    },
+    {
       "holding_symbol": "5274.TWO",
       "market_suffix": "TWO",
       "status": "unsupported_market",
@@ -4417,8 +4401,7 @@
         "TW-00993A",
         "TW-00995A",
         "TW-00999A",
-        "US-EQLT",
-        "US-ROAM"
+        "US-EQLT"
       ]
     },
     {
@@ -4468,16 +4451,6 @@
       ]
     },
     {
-      "holding_symbol": "5439.TWO",
-      "market_suffix": "TWO",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "TW-00999A"
-      ]
-    },
-    {
       "holding_symbol": "5483.TWO",
       "market_suffix": "TWO",
       "status": "unsupported_market",
@@ -4506,8 +4479,7 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00902",
-        "US-LAZR"
+        "TW-00902"
       ]
     },
     {
@@ -4548,16 +4520,6 @@
       ]
     },
     {
-      "holding_symbol": "5880.TW",
-      "market_suffix": "TW",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-EELV"
-      ]
-    },
-    {
       "holding_symbol": "5904.TWO",
       "market_suffix": "TWO",
       "status": "unsupported_market",
@@ -4592,8 +4554,7 @@
         "TW-00625K",
         "TW-00636",
         "TW-00636K",
-        "TW-00739",
-        "US-EMDV"
+        "TW-00739"
       ]
     },
     {
@@ -4683,6 +4644,7 @@
         "TW-00636K",
         "TW-00739",
         "TW-00877",
+        "US-AIS",
         "US-DRGN"
       ]
     },
@@ -4851,7 +4813,6 @@
         "TW-00661",
         "TW-00949",
         "US-EAFG",
-        "US-FEDM",
         "US-LOEV",
         "US-PQNT"
       ]
@@ -5062,8 +5023,7 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-AT",
-        "US-BOTZ",
-        "US-RTOO"
+        "US-BOTZ"
       ]
     },
     {
@@ -5083,8 +5043,7 @@
         "TW-00994A",
         "TW-00999A",
         "US-AVEE",
-        "US-DEXC",
-        "US-EEMS"
+        "US-DEXC"
       ]
     },
     {
@@ -5118,7 +5077,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-HUMN",
-        "US-ROBX",
         "US-RTOO"
       ]
     },
@@ -5201,6 +5159,7 @@
         "TW-00645",
         "TW-00895",
         "TW-00949",
+        "US-FEDM",
         "US-LOEV",
         "US-RCTR"
       ]
@@ -5344,7 +5303,6 @@
         "TW-00993A",
         "TW-00999A",
         "US-EFFE",
-        "US-EVLU",
         "US-MTAW"
       ]
     },
@@ -5376,7 +5334,8 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00965"
+        "TW-00965",
+        "US-QTUM"
       ]
     },
     {
@@ -5425,6 +5384,7 @@
         "TW-00645",
         "TW-00949",
         "US-ICOW",
+        "US-NUDM",
         "US-PQNT"
       ]
     },
@@ -5455,6 +5415,16 @@
       ]
     },
     {
+      "holding_symbol": "6781.TW",
+      "market_suffix": "TW",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "TW-00999A"
+      ]
+    },
+    {
       "holding_symbol": "6782.TW",
       "market_suffix": "TW",
       "status": "unsupported_market",
@@ -5477,16 +5447,6 @@
         "TW-00981A",
         "TW-00991A",
         "TW-00999A"
-      ]
-    },
-    {
-      "holding_symbol": "6831.TW",
-      "market_suffix": "TW",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "TW-00980A"
       ]
     },
     {
@@ -5514,7 +5474,8 @@
         "TW-00951",
         "TW-00954",
         "US-CHIP",
-        "US-FEDM",
+        "US-GGTL",
+        "US-ISMH",
         "US-KAIT"
       ]
     },
@@ -5549,6 +5510,7 @@
       "source_etf_ids": [
         "TW-00887",
         "US-AICH",
+        "US-CCHP",
         "US-DRGN",
         "US-KSTR"
       ]
@@ -5563,6 +5525,7 @@
         "TW-006205",
         "TW-00625K",
         "TW-00887",
+        "US-CCHP",
         "US-KSTR"
       ]
     },
@@ -5573,7 +5536,9 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-HUMN"
+        "US-HUMN",
+        "US-ROBX",
+        "US-RTOO"
       ]
     },
     {
@@ -5584,7 +5549,10 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00887",
+        "US-ACHP",
         "US-AICH",
+        "US-CCHP",
+        "US-CQQQ",
         "US-DRGN",
         "US-KSTR"
       ]
@@ -5596,6 +5564,7 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
+        "US-CCHP",
         "US-KSTR"
       ]
     },
@@ -5607,6 +5576,7 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00783",
+        "US-CCHP",
         "US-KSTR"
       ]
     },
@@ -5626,6 +5596,7 @@
         "TW-00887",
         "US-ACHP",
         "US-AICH",
+        "US-CCHP",
         "US-CQQQ",
         "US-DRGN",
         "US-KSTR"
@@ -5660,6 +5631,7 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00783",
+        "US-CCHP",
         "US-KSTR"
       ]
     },
@@ -5672,7 +5644,9 @@
       "source_etf_ids": [
         "TW-00783",
         "TW-00877",
-        "US-KSTR"
+        "US-CCHP",
+        "US-KSTR",
+        "US-LAZR"
       ]
     },
     {
@@ -5683,7 +5657,18 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00951",
-        "TW-00954"
+        "TW-00954",
+        "US-KAIT"
+      ]
+    },
+    {
+      "holding_symbol": "6951.T",
+      "market_suffix": "T",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-TINY"
       ]
     },
     {
@@ -5718,7 +5703,8 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00895",
-        "TW-00949"
+        "TW-00949",
+        "US-KAIT"
       ]
     },
     {
@@ -5728,7 +5714,9 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-EELV"
+        "US-EELV",
+        "US-EEMV",
+        "US-EVLU"
       ]
     },
     {
@@ -5772,6 +5760,9 @@
         "TW-00645",
         "TW-00949",
         "US-DRIV",
+        "US-EFA",
+        "US-IDEV",
+        "US-IEFA",
         "US-PXF",
         "US-TLTD",
         "US-VDV"
@@ -5789,6 +5780,16 @@
       ]
     },
     {
+      "holding_symbol": "7272.T",
+      "market_suffix": "T",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-ROBX"
+      ]
+    },
+    {
       "holding_symbol": "7459.T",
       "market_suffix": "T",
       "status": "unsupported_market",
@@ -5799,26 +5800,6 @@
       ]
     },
     {
-      "holding_symbol": "7532 JP",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "TW-00988A"
-      ]
-    },
-    {
-      "holding_symbol": "7731.T",
-      "market_suffix": "T",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-TINY"
-      ]
-    },
-    {
       "holding_symbol": "7735.T",
       "market_suffix": "T",
       "status": "unsupported_market",
@@ -5826,8 +5807,7 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00951",
-        "TW-00954",
-        "US-TINY"
+        "TW-00954"
       ]
     },
     {
@@ -5838,6 +5818,16 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00985A"
+      ]
+    },
+    {
+      "holding_symbol": "7751.T",
+      "market_suffix": "T",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-RODM"
       ]
     },
     {
@@ -5932,6 +5922,7 @@
         "TW-00951",
         "TW-00954",
         "US-CHIP",
+        "US-ISMH",
         "US-KAIT"
       ]
     },
@@ -5945,13 +5936,11 @@
         "TW-00403A",
         "TW-00406A",
         "TW-00980A",
-        "TW-00981A",
         "TW-00985A",
         "TW-00991A",
         "TW-00994A",
         "TW-00995A",
-        "TW-00999A",
-        "US-EEMS"
+        "TW-00999A"
       ]
     },
     {
@@ -5994,16 +5983,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00946"
-      ]
-    },
-    {
-      "holding_symbol": "8210.TW",
-      "market_suffix": "TW",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "TW-00980A"
       ]
     },
     {
@@ -6065,7 +6044,6 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00403A",
         "TW-00981A"
       ]
     },
@@ -6201,16 +6179,6 @@
       ]
     },
     {
-      "holding_symbol": "9412.T",
-      "market_suffix": "T",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-MARS"
-      ]
-    },
-    {
       "holding_symbol": "9433.T",
       "market_suffix": "T",
       "status": "unsupported_market",
@@ -6244,6 +6212,26 @@
       ]
     },
     {
+      "holding_symbol": "9618.HK",
+      "market_suffix": "HK",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-FXI"
+      ]
+    },
+    {
+      "holding_symbol": "9684.T",
+      "market_suffix": "T",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-PDN"
+      ]
+    },
+    {
       "holding_symbol": "9688.HK",
       "market_suffix": "HK",
       "status": "unsupported_market",
@@ -6271,7 +6259,8 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-CQQQ",
-        "US-DRGN"
+        "US-DRGN",
+        "US-EMMF"
       ]
     },
     {
@@ -6350,7 +6339,6 @@
         "US-EMC",
         "US-EMCR",
         "US-EMCS",
-        "US-EMES",
         "US-EMGF",
         "US-EMKT",
         "US-EMMF",
@@ -6358,7 +6346,6 @@
         "US-EMSF",
         "US-ENHE",
         "US-EQLT",
-        "US-FFEM",
         "US-FNDE",
         "US-FXI",
         "US-GEM",
@@ -6389,8 +6376,7 @@
         "TW-00703",
         "TW-00752",
         "US-FXI",
-        "US-KEMQ",
-        "US-RWEM"
+        "US-KEMQ"
       ]
     },
     {
@@ -6456,6 +6442,26 @@
       ]
     },
     {
+      "holding_symbol": "ACO-X.TO",
+      "market_suffix": "TO",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-ISCF"
+      ]
+    },
+    {
+      "holding_symbol": "AD.AS",
+      "market_suffix": "AS",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-RODM"
+      ]
+    },
+    {
       "holding_symbol": "ADH.JO",
       "market_suffix": null,
       "status": "unresolved",
@@ -6476,6 +6482,16 @@
       ]
     },
     {
+      "holding_symbol": "AED.BR",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-SCHC"
+      ]
+    },
+    {
       "holding_symbol": "AEM.TO",
       "market_suffix": "TO",
       "status": "unsupported_market",
@@ -6484,6 +6500,16 @@
       "source_etf_ids": [
         "TW-009821",
         "US-ICOW"
+      ]
+    },
+    {
+      "holding_symbol": "AFHL.TA",
+      "market_suffix": "TA",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-IZRL"
       ]
     },
     {
@@ -6505,7 +6531,8 @@
       "source_etf_ids": [
         "US-CPU",
         "US-ROBX",
-        "US-XQBT"
+        "US-XQBT",
+        "US-YO"
       ]
     },
     {
@@ -6516,6 +6543,16 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00941"
+      ]
+    },
+    {
+      "holding_symbol": "AIRARABIA.AE",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-SDEM"
       ]
     },
     {
@@ -6537,7 +6574,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-DTCR",
-        "US-SRVR",
         "US-VPN"
       ]
     },
@@ -6558,8 +6594,7 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-ISCF",
-        "US-SCHC"
+        "US-ISCF"
       ]
     },
     {
@@ -6587,13 +6622,13 @@
       ]
     },
     {
-      "holding_symbol": "APRP",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "holding_symbol": "ARE.TO",
+      "market_suffix": "TO",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-BUFP"
+        "US-URA"
       ]
     },
     {
@@ -6632,7 +6667,6 @@
         "US-QLVD",
         "US-SCHF",
         "US-SPTE",
-        "US-TINY",
         "US-TLTD",
         "US-VDG",
         "US-VEA",
@@ -6661,6 +6695,16 @@
       ]
     },
     {
+      "holding_symbol": "AUDC.TA",
+      "market_suffix": "TA",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-IZRL"
+      ]
+    },
+    {
       "holding_symbol": "AUGP",
       "market_suffix": null,
       "status": "unresolved",
@@ -6668,6 +6712,16 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-BUFP"
+      ]
+    },
+    {
+      "holding_symbol": "AUROPHARMA.NS",
+      "market_suffix": "NS",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-FDEM"
       ]
     },
     {
@@ -6708,7 +6762,9 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00652"
+        "TW-00652",
+        "US-DFEV",
+        "US-NUEM"
       ]
     },
     {
@@ -6786,17 +6842,6 @@
       ]
     },
     {
-      "holding_symbol": "BBSE3.SA",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-EFFE",
-        "US-SDEM"
-      ]
-    },
-    {
       "holding_symbol": "BBVA.MC",
       "market_suffix": "MC",
       "status": "unsupported_market",
@@ -6817,6 +6862,16 @@
       ]
     },
     {
+      "holding_symbol": "BFT.WA",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-EEMS"
+      ]
+    },
+    {
       "holding_symbol": "BH-R",
       "market_suffix": null,
       "status": "unresolved",
@@ -6834,9 +6889,14 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00652",
+        "US-BCEM",
         "US-DEHP",
+        "US-DEXC",
+        "US-DFEM",
+        "US-EEMV",
         "US-EFFE",
         "US-PEMX",
+        "US-SPEM",
         "US-TEMX",
         "US-VEXC",
         "US-XC"
@@ -6885,13 +6945,13 @@
       ]
     },
     {
-      "holding_symbol": "BMO.TO",
-      "market_suffix": "TO",
+      "holding_symbol": "BMN.AX",
+      "market_suffix": "AX",
       "status": "unsupported_market",
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-RODM"
+        "US-URNM"
       ]
     },
     {
@@ -6915,13 +6975,23 @@
       ]
     },
     {
-      "holding_symbol": "BND",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "holding_symbol": "BNP.PA",
+      "market_suffix": "PA",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-DRAI"
+        "US-PQNT"
+      ]
+    },
+    {
+      "holding_symbol": "BOE.AX",
+      "market_suffix": "AX",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-URAN"
       ]
     },
     {
@@ -6951,7 +7021,6 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-ICOW",
         "US-PXF",
         "US-VDV"
       ]
@@ -6978,6 +7047,16 @@
       ]
     },
     {
+      "holding_symbol": "BTQ.NE",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-CQTM"
+      ]
+    },
+    {
       "holding_symbol": "C38U.SI",
       "market_suffix": "SI",
       "status": "unsupported_market",
@@ -6994,7 +7073,6 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-FEDM",
         "US-NUDM",
         "US-VDG"
       ]
@@ -7018,16 +7096,25 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-009821",
+        "US-GRNJ",
         "US-NLR",
-        "US-NUKX",
         "US-NUKZ",
         "US-RACK",
-        "US-RCTR",
         "US-SMRF",
         "US-TNUK",
         "US-URA",
         "US-URAN",
         "US-URNM"
+      ]
+    },
+    {
+      "holding_symbol": "CEL.TA",
+      "market_suffix": "TA",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-IZRL"
       ]
     },
     {
@@ -7098,8 +7185,8 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-EEMS",
-        "US-RISE"
+        "US-RISE",
+        "US-ROAM"
       ]
     },
     {
@@ -7120,6 +7207,26 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00771"
+      ]
+    },
+    {
+      "holding_symbol": "CON.DE",
+      "market_suffix": "DE",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-IDRV"
+      ]
+    },
+    {
+      "holding_symbol": "CPI.JO",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-EMES"
       ]
     },
     {
@@ -7243,16 +7350,6 @@
       ]
     },
     {
-      "holding_symbol": "CXSE3.SA",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-SDEM"
-      ]
-    },
-    {
       "holding_symbol": "CYRE3.SA",
       "market_suffix": null,
       "status": "unresolved",
@@ -7284,16 +7381,6 @@
       ]
     },
     {
-      "holding_symbol": "DB1.DE",
-      "market_suffix": "DE",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-TKNQ"
-      ]
-    },
-    {
       "holding_symbol": "DBK.DE",
       "market_suffix": "DE",
       "status": "unsupported_market",
@@ -7304,13 +7391,32 @@
       ]
     },
     {
+      "holding_symbol": "DBRG",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-VPN"
+      ]
+    },
+    {
+      "holding_symbol": "DECP",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-BUFP"
+      ]
+    },
+    {
       "holding_symbol": "DELTA-R",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-EQLT",
         "US-XC"
       ]
     },
@@ -7351,18 +7457,8 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-URA",
+        "US-NLR",
         "US-URNM"
-      ]
-    },
-    {
-      "holding_symbol": "DNB.OL",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-AIVI"
       ]
     },
     {
@@ -7436,26 +7532,6 @@
       ]
     },
     {
-      "holding_symbol": "EFA",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-PQNT"
-      ]
-    },
-    {
-      "holding_symbol": "EFR.TO",
-      "market_suffix": "TO",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-URNM"
-      ]
-    },
-    {
       "holding_symbol": "ELD.TO",
       "market_suffix": "TO",
       "status": "unsupported_market",
@@ -7473,6 +7549,16 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-NUKZ"
+      ]
+    },
+    {
+      "holding_symbol": "EMAAR.AE",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-SDEM"
       ]
     },
     {
@@ -7506,16 +7592,6 @@
       ]
     },
     {
-      "holding_symbol": "EQNR.OL",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-RODM"
-      ]
-    },
-    {
       "holding_symbol": "ERIC-B.ST",
       "market_suffix": null,
       "status": "unresolved",
@@ -7532,8 +7608,7 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-ITEQ",
-        "US-IZRL"
+        "US-ITEQ"
       ]
     },
     {
@@ -7562,6 +7637,16 @@
       ]
     },
     {
+      "holding_symbol": "ETISALAT.AB",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-EDIV"
+      ]
+    },
+    {
       "holding_symbol": "EVK.DE",
       "market_suffix": "DE",
       "status": "unsupported_market",
@@ -7579,16 +7664,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-EAFG"
-      ]
-    },
-    {
-      "holding_symbol": "EWM",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-GEM"
       ]
     },
     {
@@ -7620,6 +7695,16 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-BUFP"
+      ]
+    },
+    {
+      "holding_symbol": "FEDERALBNK.NS",
+      "market_suffix": "NS",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-AFEM"
       ]
     },
     {
@@ -7664,7 +7749,6 @@
         "US-AIMG",
         "US-AIYY",
         "US-CAPA",
-        "US-CQTM",
         "US-DRAI",
         "US-DRAM",
         "US-EMAG",
@@ -7673,14 +7757,12 @@
         "US-EMJN",
         "US-EMMY",
         "US-EMSE",
-        "US-GPTY",
         "US-HWMV",
-        "US-LYTE",
+        "US-IQQI",
+        "US-ISMH",
         "US-MAGS",
         "US-MUZ",
-        "US-NECK",
         "US-NUKX",
-        "US-OVQ",
         "US-PRAM",
         "US-QAU",
         "US-QDTE",
@@ -7703,13 +7785,12 @@
         "US-SCSE",
         "US-SNTQ",
         "US-SPYT",
+        "US-STXK",
         "US-TGRZ",
-        "US-UX",
         "US-VGTX",
         "US-VOOB",
         "US-WAR",
         "US-WDTE",
-        "US-XA",
         "US-XDTE",
         "US-XPAY",
         "US-XX"
@@ -7763,6 +7844,7 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
+        "US-GEM",
         "US-GSEE"
       ]
     },
@@ -7793,7 +7875,8 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-IWMI"
+        "US-IWMI",
+        "US-SPYI"
       ]
     },
     {
@@ -7803,17 +7886,8 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-RBTX"
-      ]
-    },
-    {
-      "holding_symbol": "GALD.SW",
-      "market_suffix": "SW",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-PQNT"
+        "US-RBTX",
+        "US-ROBO"
       ]
     },
     {
@@ -7867,6 +7941,7 @@
         "US-DEM",
         "US-DVYE",
         "US-EMOP",
+        "US-MEM",
         "US-RISE"
       ]
     },
@@ -7908,7 +7983,8 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00897"
+        "TW-00897",
+        "US-EAFG"
       ]
     },
     {
@@ -7921,8 +7997,17 @@
         "US-BATT",
         "US-JPEM",
         "US-OAEM",
-        "US-STXE",
         "US-XC"
+      ]
+    },
+    {
+      "holding_symbol": "GMIN.TO",
+      "market_suffix": "TO",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-SCHC"
       ]
     },
     {
@@ -8006,9 +8091,15 @@
       "source_etf_ids": [
         "TW-00652",
         "TW-00736",
+        "US-BBEM",
         "US-BKEM",
+        "US-DBEM",
         "US-EEMX",
+        "US-EMCS",
+        "US-GEM",
+        "US-GSEE",
         "US-IEMG",
+        "US-KEMX",
         "US-QLVE",
         "US-SCHE",
         "US-SPEM",
@@ -8026,8 +8117,8 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-HUMN",
-        "US-ROBO"
+        "US-ROBO",
+        "US-ROBT"
       ]
     },
     {
@@ -8075,34 +8166,13 @@
       ]
     },
     {
-      "holding_symbol": "HYG",
+      "holding_symbol": "IAU",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-DRAI"
-      ]
-    },
-    {
-      "holding_symbol": "HZN",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-BRSV",
-        "US-CVSM"
-      ]
-    },
-    {
-      "holding_symbol": "IA",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-WAR"
       ]
     },
     {
@@ -8126,8 +8196,19 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00652",
+        "US-BKEM",
+        "US-DBEM",
+        "US-EEMX",
+        "US-EMCS",
+        "US-EMGF",
+        "US-EQLT",
+        "US-GSEE",
+        "US-IEMG",
+        "US-JHEM",
         "US-KEMX",
+        "US-NTSE",
         "US-PEMX",
+        "US-SCHE",
         "US-STXE",
         "US-VEXC",
         "US-VWO",
@@ -8135,23 +8216,13 @@
       ]
     },
     {
-      "holding_symbol": "IEF",
+      "holding_symbol": "ICT.XPHS",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-DRAI"
-      ]
-    },
-    {
-      "holding_symbol": "IEFA",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-PQNT"
+        "US-MEMX"
       ]
     },
     {
@@ -8173,8 +8244,17 @@
       "source_etf_ids": [
         "TW-00893",
         "TW-00895",
-        "TW-00986A",
-        "US-MOTO"
+        "TW-00986A"
+      ]
+    },
+    {
+      "holding_symbol": "IMB.L",
+      "market_suffix": "L",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-ICOW"
       ]
     },
     {
@@ -8185,8 +8265,8 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00652",
-        "US-EQLT",
-        "US-EVLU"
+        "US-EVLU",
+        "US-QLVE"
       ]
     },
     {
@@ -8239,7 +8319,30 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-EDIV"
+        "US-EDIV",
+        "US-EMDV"
+      ]
+    },
+    {
+      "holding_symbol": "ITSA4",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-DVYE",
+        "US-SDEM"
+      ]
+    },
+    {
+      "holding_symbol": "ITUB",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-EMC",
+        "US-MEM"
       ]
     },
     {
@@ -8249,9 +8352,11 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
+        "US-EMCS",
         "US-FTHF",
         "US-JPEM",
-        "US-RISE"
+        "US-RISE",
+        "US-SDEM"
       ]
     },
     {
@@ -8272,7 +8377,6 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-PQUS",
         "US-SPYT"
       ]
     },
@@ -8287,27 +8391,7 @@
       ]
     },
     {
-      "holding_symbol": "JIMXX",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-JEPI"
-      ]
-    },
-    {
       "holding_symbol": "JULP",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-BUFP"
-      ]
-    },
-    {
-      "holding_symbol": "JUNP",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
@@ -8343,6 +8427,7 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
+        "TW-009821",
         "US-NLR",
         "US-SMRF",
         "US-URA",
@@ -8371,6 +8456,16 @@
       ]
     },
     {
+      "holding_symbol": "KKP-R",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-VEM"
+      ]
+    },
+    {
       "holding_symbol": "KKRPD",
       "market_suffix": null,
       "status": "unresolved",
@@ -8388,6 +8483,16 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00652"
+      ]
+    },
+    {
+      "holding_symbol": "LENSKART.NS",
+      "market_suffix": "NS",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-EMSF"
       ]
     },
     {
@@ -8421,6 +8526,16 @@
       ]
     },
     {
+      "holding_symbol": "LPP.WA",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-FRDM"
+      ]
+    },
+    {
       "holding_symbol": "LQDW",
       "market_suffix": null,
       "status": "unresolved",
@@ -8432,13 +8547,25 @@
       ]
     },
     {
+      "holding_symbol": "LSEG.L",
+      "market_suffix": "L",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-TKNQ"
+      ]
+    },
+    {
       "holding_symbol": "LT.NS",
       "market_suffix": "NS",
       "status": "unsupported_market",
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00652"
+        "TW-00652",
+        "US-FFEM",
+        "US-PEMX"
       ]
     },
     {
@@ -8468,7 +8595,8 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-009821"
+        "TW-009821",
+        "US-KARS"
       ]
     },
     {
@@ -8478,7 +8606,8 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00652"
+        "TW-00652",
+        "US-EVLU"
       ]
     },
     {
@@ -8502,6 +8631,16 @@
       ]
     },
     {
+      "holding_symbol": "MARK.QA",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-EELV"
+      ]
+    },
+    {
       "holding_symbol": "MAYP",
       "market_suffix": null,
       "status": "unresolved",
@@ -8522,13 +8661,35 @@
       ]
     },
     {
+      "holding_symbol": "MCX.NS",
+      "market_suffix": "NS",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-OAEM"
+      ]
+    },
+    {
       "holding_symbol": "MDA.TO",
       "market_suffix": "TO",
       "status": "unsupported_market",
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-MARS"
+        "US-MARS",
+        "US-SDC",
+        "US-UFO"
+      ]
+    },
+    {
+      "holding_symbol": "MEESHO.NS",
+      "market_suffix": "NS",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-KEMQ"
       ]
     },
     {
@@ -8573,13 +8734,13 @@
       ]
     },
     {
-      "holding_symbol": "MOL.BD",
+      "holding_symbol": "MIELY",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-SDEM"
+        "US-HUMM"
       ]
     },
     {
@@ -8603,16 +8764,6 @@
       ]
     },
     {
-      "holding_symbol": "MTELEKOM.BD",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-OAEM"
-      ]
-    },
-    {
       "holding_symbol": "MVRXX",
       "market_suffix": null,
       "status": "unresolved",
@@ -8629,8 +8780,7 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-AIVI",
-        "US-NUDM"
+        "US-AIVI"
       ]
     },
     {
@@ -8718,7 +8868,6 @@
         "US-IXUS",
         "US-NUDM",
         "US-PQNT",
-        "US-PXF",
         "US-QLVD",
         "US-RODM",
         "US-SCHF",
@@ -8726,6 +8875,16 @@
         "US-VEA",
         "US-VEU",
         "US-VXUS"
+      ]
+    },
+    {
+      "holding_symbol": "NOVP",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-BUFP"
       ]
     },
     {
@@ -8769,10 +8928,8 @@
       "source_etf_ids": [
         "TW-009821",
         "US-NLR",
-        "US-NUKX",
         "US-SMRF",
         "US-URA",
-        "US-URAN",
         "US-URNM"
       ]
     },
@@ -8783,17 +8940,9 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
+        "US-DTCR",
+        "US-SRVR",
         "US-VPN"
-      ]
-    },
-    {
-      "holding_symbol": "NYAX.TA",
-      "market_suffix": "TA",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-IZRL"
       ]
     },
     {
@@ -8847,16 +8996,6 @@
       ]
     },
     {
-      "holding_symbol": "ONE.TA",
-      "market_suffix": "TA",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-IZRL"
-      ]
-    },
-    {
       "holding_symbol": "ORCLPD",
       "market_suffix": null,
       "status": "unresolved",
@@ -8894,16 +9033,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-XC"
-      ]
-    },
-    {
-      "holding_symbol": "PBAP",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-PBFR"
       ]
     },
     {
@@ -8957,6 +9086,16 @@
       ]
     },
     {
+      "holding_symbol": "PBJN",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-PBFR"
+      ]
+    },
+    {
       "holding_symbol": "PBMR",
       "market_suffix": null,
       "status": "unresolved",
@@ -8987,7 +9126,7 @@
       ]
     },
     {
-      "holding_symbol": "PBOC",
+      "holding_symbol": "PBSE",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
@@ -9006,16 +9145,6 @@
         "US-SMRF",
         "US-URA",
         "US-URNM"
-      ]
-    },
-    {
-      "holding_symbol": "PE&OLES.MX",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-FTHF"
       ]
     },
     {
@@ -9057,13 +9186,11 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-DVYE",
-        "US-FDEM",
+        "US-ENHE",
         "US-FTHF",
         "US-JPEM",
         "US-MFEM",
-        "US-NTSE",
         "US-PXH",
-        "US-QLVE",
         "US-RISE"
       ]
     },
@@ -9088,6 +9215,16 @@
       ]
     },
     {
+      "holding_symbol": "PHOENIXLTD.BO",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-EMES"
+      ]
+    },
+    {
       "holding_symbol": "PHP.L",
       "market_suffix": "L",
       "status": "unsupported_market",
@@ -9105,16 +9242,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-OAEM"
-      ]
-    },
-    {
-      "holding_symbol": "PKN.WA",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-DVYE"
       ]
     },
     {
@@ -9158,13 +9285,33 @@
       ]
     },
     {
-      "holding_symbol": "PSQL",
+      "holding_symbol": "QFLS.QA",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-QTUP"
+        "US-EELV"
+      ]
+    },
+    {
+      "holding_symbol": "QLTU.TA",
+      "market_suffix": "TA",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-IZRL"
+      ]
+    },
+    {
+      "holding_symbol": "QNC.V",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-CQTM"
       ]
     },
     {
@@ -9179,6 +9326,16 @@
       ]
     },
     {
+      "holding_symbol": "RBA.TO",
+      "market_suffix": "TO",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-IJK"
+      ]
+    },
+    {
       "holding_symbol": "RELIANCE.NS",
       "market_suffix": "NS",
       "status": "unsupported_market",
@@ -9190,6 +9347,7 @@
         "US-BBEM",
         "US-DFEV",
         "US-EMQQ",
+        "US-JHEM",
         "US-KEMX",
         "US-SCHE",
         "US-STXE",
@@ -9219,6 +9377,28 @@
       ]
     },
     {
+      "holding_symbol": "RIGD",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-DEXC",
+        "US-SPEM",
+        "US-XSOE"
+      ]
+    },
+    {
+      "holding_symbol": "RIO.L",
+      "market_suffix": "L",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-PQNT"
+      ]
+    },
+    {
       "holding_symbol": "RNECY",
       "market_suffix": null,
       "status": "unresolved",
@@ -9236,6 +9416,16 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-IDRV"
+      ]
+    },
+    {
+      "holding_symbol": "ROKU",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-IVOG"
       ]
     },
     {
@@ -9262,6 +9452,18 @@
       ]
     },
     {
+      "holding_symbol": "RR.L",
+      "market_suffix": "L",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-NUKZ",
+        "US-PQNT",
+        "US-RCTR"
+      ]
+    },
+    {
       "holding_symbol": "RSSL",
       "market_suffix": null,
       "status": "unresolved",
@@ -9280,6 +9482,16 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00920"
+      ]
+    },
+    {
+      "holding_symbol": "RYCEY",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-TNUK"
       ]
     },
     {
@@ -9321,7 +9533,20 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
+        "US-FEDM",
+        "US-ICOW",
+        "US-PXF",
         "US-QLVD"
+      ]
+    },
+    {
+      "holding_symbol": "SANB11",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-EDIV"
       ]
     },
     {
@@ -9335,7 +9560,6 @@
         "TW-00709",
         "US-EFA",
         "US-FEDM",
-        "US-IDEV",
         "US-IEFA",
         "US-NUDM",
         "US-VDG"
@@ -9459,8 +9683,6 @@
         "US-IEFA",
         "US-IXUS",
         "US-PXF",
-        "US-QLVD",
-        "US-RODM",
         "US-SCHF",
         "US-TLTD",
         "US-VDV",
@@ -9470,13 +9692,13 @@
       ]
     },
     {
-      "holding_symbol": "SHP.JO",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "holding_symbol": "SHRIRAMFIN.NS",
+      "market_suffix": "NS",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-EMDV"
+        "US-MEM"
       ]
     },
     {
@@ -9488,10 +9710,7 @@
       "source_etf_ids": [
         "TW-00660",
         "TW-00709",
-        "US-EFA",
         "US-FEDM",
-        "US-IEFA",
-        "US-MOTO",
         "US-NUDM",
         "US-VDG"
       ]
@@ -9517,26 +9736,6 @@
       ]
     },
     {
-      "holding_symbol": "SKYD",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-RSPC"
-      ]
-    },
-    {
-      "holding_symbol": "SLM.JO",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-EDIV"
-      ]
-    },
-    {
       "holding_symbol": "SMCIP",
       "market_suffix": null,
       "status": "unresolved",
@@ -9544,6 +9743,16 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "TW-00717"
+      ]
+    },
+    {
+      "holding_symbol": "SMERY",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-IVEP"
       ]
     },
     {
@@ -9557,6 +9766,24 @@
       ]
     },
     {
+      "holding_symbol": "SMSN",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-AVEM",
+        "US-AVSE",
+        "US-DEHP",
+        "US-DFEV",
+        "US-DFSE",
+        "US-EMAG",
+        "US-EMC",
+        "US-EMKT",
+        "US-EMOP"
+      ]
+    },
+    {
       "holding_symbol": "SOBO.TO",
       "market_suffix": "TO",
       "status": "unsupported_market",
@@ -9565,16 +9792,6 @@
       "source_etf_ids": [
         "TW-00963",
         "US-SCHC"
-      ]
-    },
-    {
-      "holding_symbol": "SOFW.TA",
-      "market_suffix": "TA",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-IZRL"
       ]
     },
     {
@@ -9598,13 +9815,13 @@
       ]
     },
     {
-      "holding_symbol": "SOXL",
+      "holding_symbol": "SOUTHBANK.BO",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-DRAI"
+        "US-OAEM"
       ]
     },
     {
@@ -9710,6 +9927,16 @@
       ]
     },
     {
+      "holding_symbol": "T.TO",
+      "market_suffix": "TO",
+      "status": "unsupported_market",
+      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-TDVI"
+      ]
+    },
+    {
       "holding_symbol": "TCEHY",
       "market_suffix": null,
       "status": "unresolved",
@@ -9727,7 +9954,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-EEMV",
-        "US-EQLT",
         "US-QEMM",
         "US-ROAM"
       ]
@@ -9783,6 +10009,16 @@
       ]
     },
     {
+      "holding_symbol": "TLT",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-DRAI"
+      ]
+    },
+    {
       "holding_symbol": "TLTW",
       "market_suffix": null,
       "status": "unresolved",
@@ -9806,34 +10042,13 @@
       ]
     },
     {
-      "holding_symbol": "TNA",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-DRAI"
-      ]
-    },
-    {
-      "holding_symbol": "TOIXX",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-ZCAP"
-      ]
-    },
-    {
       "holding_symbol": "TPEIR.AT",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "TW-00998A",
-        "US-EMSF"
+        "TW-00998A"
       ]
     },
     {
@@ -9935,16 +10150,6 @@
       ]
     },
     {
-      "holding_symbol": "UDOW",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-DRAI"
-      ]
-    },
-    {
       "holding_symbol": "ULVR.L",
       "market_suffix": "L",
       "status": "unsupported_market",
@@ -9955,13 +10160,23 @@
       ]
     },
     {
-      "holding_symbol": "VACN.SW",
-      "market_suffix": "SW",
+      "holding_symbol": "USDB.AS",
+      "market_suffix": "AS",
       "status": "unsupported_market",
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-ISCF"
+        "US-SNTQ"
+      ]
+    },
+    {
+      "holding_symbol": "USDU",
+      "market_suffix": null,
+      "status": "unresolved",
+      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
+      "candidate_security_ids": [],
+      "source_etf_ids": [
+        "US-DRAI"
       ]
     },
     {
@@ -9983,29 +10198,7 @@
       "source_etf_ids": [
         "US-DVYE",
         "US-FNDE",
-        "US-JPEM",
-        "US-PXH"
-      ]
-    },
-    {
-      "holding_symbol": "VARO.ST",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-EAFG",
-        "US-PDN"
-      ]
-    },
-    {
-      "holding_symbol": "VAVX",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-TKNQ"
+        "US-JPEM"
       ]
     },
     {
@@ -10070,18 +10263,6 @@
       ]
     },
     {
-      "holding_symbol": "VMRK",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "TW-00714",
-        "US-NUMV",
-        "US-VNQ"
-      ]
-    },
-    {
       "holding_symbol": "VNM.VN",
       "market_suffix": null,
       "status": "unresolved",
@@ -10092,16 +10273,6 @@
       ]
     },
     {
-      "holding_symbol": "VOD.L",
-      "market_suffix": "L",
-      "status": "unsupported_market",
-      "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-ICOW"
-      ]
-    },
-    {
       "holding_symbol": "VOLV-B.ST",
       "market_suffix": null,
       "status": "unresolved",
@@ -10109,16 +10280,6 @@
       "candidate_security_ids": [],
       "source_etf_ids": [
         "US-MOTO"
-      ]
-    },
-    {
-      "holding_symbol": "VOO",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-PQUS"
       ]
     },
     {
@@ -10174,23 +10335,13 @@
       ]
     },
     {
-      "holding_symbol": "VYLR",
+      "holding_symbol": "WALMEX.MX",
       "market_suffix": null,
       "status": "unresolved",
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-XLPM"
-      ]
-    },
-    {
-      "holding_symbol": "WARBABANK.KW",
-      "market_suffix": null,
-      "status": "unresolved",
-      "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
-      "candidate_security_ids": [],
-      "source_etf_ids": [
-        "US-EELV"
+        "US-FTHF"
       ]
     },
     {
@@ -10314,7 +10465,6 @@
       "reason_code": "SECURITY_IDENTITY_NOT_FOUND",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-STBQ",
         "US-TKNQ"
       ]
     },
@@ -10327,11 +10477,12 @@
       "source_etf_ids": [
         "US-BEMB",
         "US-EEMS",
+        "US-EQLT",
+        "US-HEEM",
         "US-HSCZ",
         "US-IJR",
-        "US-MSML",
         "US-SMLF",
-        "US-TEK",
+        "US-SQLT",
         "US-XJR"
       ]
     },
@@ -10353,7 +10504,9 @@
       "reason_code": "MARKET_NOT_PRESENT_IN_AXIOM_REGISTRY",
       "candidate_security_ids": [],
       "source_etf_ids": [
-        "US-PQNT"
+        "US-FEDM",
+        "US-PQNT",
+        "US-QLVD"
       ]
     }
   ]
