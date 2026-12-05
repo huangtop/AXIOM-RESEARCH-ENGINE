@@ -242,6 +242,44 @@ def main() -> None:
             symbols_by_company,
         )
 
+        canonical_companies = json.loads(
+            (ROOT / "data/universe/companies.json").read_text(
+                encoding="utf-8"
+            )
+        )
+
+        if not isinstance(canonical_companies, list):
+            raise ValueError("Invalid canonical company registry")
+
+        canonical_company_ids = {
+            str(row["company_id"])
+            for row in canonical_companies
+            if isinstance(row, dict) and row.get("company_id")
+        }
+
+        if not canonical_company_ids:
+            raise RuntimeError("Canonical company registry is empty")
+
+        retired_policy_ids = sorted(
+            company_id
+            for company_id in unresolved
+            if company_id not in canonical_company_ids
+        )
+
+        unresolved = [
+            company_id
+            for company_id in unresolved
+            if company_id in canonical_company_ids
+        ]
+
+        if retired_policy_ids:
+            print({
+                "retired_policy_dirty_company_count":
+                    len(retired_policy_ids),
+                "retired_policy_examples":
+                    retired_policy_ids[:10],
+            })
+
         if unresolved:
             preview = ", ".join(unresolved[:10])
             raise RuntimeError(
