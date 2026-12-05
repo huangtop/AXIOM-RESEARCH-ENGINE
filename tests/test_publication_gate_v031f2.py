@@ -152,6 +152,8 @@ def test_publication_horizon_models_expose_only_wordpress_contract():
                         "observed_trailing_pe",
                     }
                 )
+            elif name == "forward_ps" and "inputs" in model:
+                assert set(model["inputs"]) == {"shares"}
             else:
                 assert "inputs" not in model
 
@@ -641,3 +643,25 @@ def test_incremental_migration_from_v1_retention_preserves_unrelated_history(
         current_paths["C"].name,
         old_paths["C"].name,
     ]
+
+
+def test_publication_ps_preserves_model_shares():
+    from axiom_engine.publication_gate.core import _publication_model
+
+    model = {
+        "status": "calculated",
+        "fair_value": "271.55",
+        "inputs": {
+            "shares": "7730103996",
+            "target_multiple": "16.17",
+        },
+    }
+
+    projected = _publication_model("forward_ps", model)
+
+    assert projected["inputs"] == {
+        "shares": "7730103996"
+    }
+    assert projected["fair_value"] == model["fair_value"]
+    assert projected["status"] == model["status"]
+    assert "inputs" not in _publication_model("peg", model)

@@ -122,6 +122,13 @@ def _publication_model(name: str, model: Any) -> Any:
             if projected_inputs:
                 projected["inputs"] = projected_inputs
 
+    if name == "forward_ps":
+        inputs = model.get("inputs")
+        if isinstance(inputs, Mapping):
+            projected_inputs = _pick(inputs, ("shares",))
+            if projected_inputs:
+                projected["inputs"] = projected_inputs
+
     return projected
 
 
