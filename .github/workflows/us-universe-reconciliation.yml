@@ -56,6 +56,7 @@ jobs:
           python scripts/build_production_population.py --write
           python scripts/validate_production_population.py
           python scripts/build_security_identity_normalization.py
+          python scripts/sync_etf_engine_cache.py --allow-live
           python scripts/build_etf_identity_bridge.py
           python scripts/build_research_relevance_gate.py
           python scripts/build_research_eligibility.py

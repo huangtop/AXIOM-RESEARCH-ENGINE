@@ -566,6 +566,38 @@ def test_peg_does_not_use_other_period_eps_when_current_fy_eps_is_missing():
     horizon = card["valuation_horizons"]["CURRENT_FY"]
     assert horizon["eps"] is None
     assert Decimal(card["estimates"]["forward_eps"]["value"]) > 0
-    assert Decimal(horizon["eps_growth"]) > 0
+    # Live provider data may legitimately omit EPS growth.
+    if horizon["eps_growth"] is not None:
+        assert Decimal(horizon["eps_growth"]).is_finite()
     assert horizon["models"]["peg"]["fair_value"] is None
     assert card["valuation"]["unified_contract"]["models"]["peg"]["fair_value"] is None
+
+
+def test_peg_missing_current_eps_with_positive_growth():
+    snapshot = {
+        "forward_eps": "5",
+        "normalized_peg_growth": "0.20",
+        "annual_estimates": {
+            "CURRENT_FY": {
+                "eps": None,
+                "revenue": "100",
+                "peg_growth": "0.20",
+            },
+            "NEXT_FY": {
+                "eps": "5",
+                "revenue": "120",
+            },
+        },
+    }
+
+    horizons = _dual_fy_seven_models(
+        snapshot,
+        {},
+        {"target_peg": "1.0"},
+        {},
+        {},
+    )
+
+    peg = horizons["CURRENT_FY"]["models"]["peg"]
+    assert peg["status"] == "unavailable"
+    assert peg["fair_value"] is None

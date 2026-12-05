@@ -208,12 +208,12 @@
   },
   "industry_chain": {
     "schema_version": "axiom-industry-chain.research.v1",
-    "as_of": "2026-11-05",
+    "as_of": "2026-12-01",
     "company": "Bloom Energy Corporation",
     "symbol": "BE",
     "locale": "zh-TW",
     "seo": {
-      "title": "Bloom Energy（BE）產業鏈：Oracle／AEP／Nebius／神達具名客戶、台灣四大供應商、800V DC與SOFC",
+      "title": "Bloom Energy（BE）產業鏈：SpaceX／Oracle／AEP／Nebius／神達具名客戶、台灣四大供應商、800V DC與SOFC",
       "description": "SEC最新財報與公司及台灣政府公告交叉驗證，區分直接客戶、通路、PPA終端、融資夥伴和台灣直接供應鏈；訂單與交付不混同。"
     },
     "business_lines": [
@@ -276,6 +276,20 @@
       "beneficiary"
     ],
     "nodes": [
+      {
+        "id": "AI_DC_customer_004",
+        "name": "SpaceX（SPCX）",
+        "ticker": "SPCX",
+        "business_line": "AI_DC",
+        "relationship": "customer",
+        "details": "2026-11-13 SpaceX 德州 Starbase Starmind AI 資料中心空氣品質許可申請列出 Bloom Energy Server，規劃總銘牌容量約4.3GW；2026-11-30 Reuters 報導。此為規劃容量，正式採購合約、交付及營收認列尚未公開確認。",
+        "evidence_level": "official_permit_named_project",
+        "source_ids": [
+          "SPACEX_TCEQ_2026",
+          "REUTERS_SPACEX_2026"
+        ],
+        "proposed_capacity_gw": 4.3
+      },
       {
         "id": "AI_DC_customer_001",
         "name": "Oracle Corporation（ORCL）",
@@ -1014,6 +1028,15 @@
             "status": "not_researched",
             "finding": "未找到可引用的Bloom設備實地技術驗測；不以公司宣稱取代第三方實測。",
             "source_ids": []
+          },
+          {
+            "topic": "SpaceX 4.3GW Starbase AI 資料中心",
+            "status": "covered",
+            "finding": "2026-11-13 SpaceX 德州 Starbase Starmind AI 資料中心空氣品質許可申請列出 Bloom Energy Server，規劃總銘牌容量約4.3GW；2026-11-30 Reuters 報導。此為規劃容量，正式採購合約、交付及營收認列尚未公開確認。",
+            "source_ids": [
+              "SPACEX_TCEQ_2026",
+              "REUTERS_SPACEX_2026"
+            ]
           }
         ],
         "material_evidence_gaps": [
@@ -1186,6 +1209,14 @@
       {
         "id": "IR_PRESS_RELEASES",
         "url": "https://investor.bloomenergy.com/press-releases/2026/"
+      },
+      {
+        "id": "SPACEX_TCEQ_2026",
+        "url": "https://assets.bwbx.io/documents/users/iqjWHBFdfxIU/rH57J6twEXVQ/v0"
+      },
+      {
+        "id": "REUTERS_SPACEX_2026",
+        "url": "https://www.reuters.com/business/energy/spacex-use-bloom-fuel-cells-texas-ai-data-center-bloomberg-news-reports-2026-11-30/"
       }
     ]
   }
