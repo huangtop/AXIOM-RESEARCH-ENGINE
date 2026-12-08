@@ -1,8 +1,8 @@
 {
   "schema_version": "sec-filing-refresh-plan.v031c.1.1",
   "version": "V031C.1.1",
-  "generated_at": "2026-12-07T10:20:45.602542+00:00",
-  "as_of_date": "2026-12-07",
+  "generated_at": "2026-12-08T10:21:10.995614+00:00",
+  "as_of_date": "2026-12-08",
   "policy": {
     "submissions_metadata_poll": "daily",
     "financial_refresh_trigger": "latest_unprocessed_financial_filing_accession",
@@ -16,13 +16,13 @@
   },
   "summary": {
     "registry_company_count": 6396,
-    "detected_refresh_company_count": 2688,
+    "detected_refresh_company_count": 2692,
     "refresh_company_count": 200,
-    "deferred_company_count": 2488,
-    "financial_refresh_company_count": 0,
+    "deferred_company_count": 2492,
+    "financial_refresh_company_count": 4,
     "missing_submissions_cache_count": 525,
-    "new_filing_count": 0,
-    "annual_evidence_refresh_company_count": 200,
+    "new_filing_count": 4,
+    "annual_evidence_refresh_company_count": 197,
     "safety_ttl_count": 0
   },
   "worklist": [
@@ -2756,26 +2756,26 @@
       "company_id": "company:US-CIK0000074046",
       "cik": "0000074046",
       "reason_codes": [
-        "ANNUAL_BUSINESS_EVIDENCE_PENDING"
+        "NEW_FINANCIAL_FILING_ACCESSION"
       ],
       "latest_financial_filing": {
-        "form": "10-K",
-        "filing_date": "2026-10-08",
-        "report_date": "2026-07-31",
-        "accession_number": "0001628280-26-065453"
+        "form": "10-Q",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-10-31",
+        "accession_number": "0001628280-26-077703"
       },
       "pending_filings": [
         {
-          "form": "10-K",
-          "filing_date": "2026-10-08",
-          "report_date": "2026-07-31",
-          "accession_number": "0001628280-26-065453",
-          "requires_financial_refresh": false,
-          "requires_business_evidence_refresh": true
+          "form": "10-Q",
+          "filing_date": "2026-12-07",
+          "report_date": "2026-10-31",
+          "accession_number": "0001628280-26-077703",
+          "requires_financial_refresh": true,
+          "requires_business_evidence_refresh": false
         }
       ],
-      "requires_financial_refresh": false,
-      "requires_business_evidence_refresh": true,
+      "requires_financial_refresh": true,
+      "requires_business_evidence_refresh": false,
       "known_financial_accession_count": 5260,
       "submissions_cache_age_days": 0,
       "priority_tier": 4,
@@ -3275,6 +3275,35 @@
       "research_score": 0.0
     },
     {
+      "company_id": "company:US-CIK0000745732",
+      "cik": "0000745732",
+      "reason_codes": [
+        "NEW_FINANCIAL_FILING_ACCESSION"
+      ],
+      "latest_financial_filing": {
+        "form": "10-Q",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-10-31",
+        "accession_number": "0000745732-26-000050"
+      },
+      "pending_filings": [
+        {
+          "form": "10-Q",
+          "filing_date": "2026-12-07",
+          "report_date": "2026-10-31",
+          "accession_number": "0000745732-26-000050",
+          "requires_financial_refresh": true,
+          "requires_business_evidence_refresh": false
+        }
+      ],
+      "requires_financial_refresh": true,
+      "requires_business_evidence_refresh": false,
+      "known_financial_accession_count": 5260,
+      "submissions_cache_age_days": 0,
+      "priority_tier": 4,
+      "research_score": 0.0
+    },
+    {
       "company_id": "company:US-CIK0000746598",
       "cik": "0000746598",
       "reason_codes": [
@@ -3298,6 +3327,35 @@
       ],
       "requires_financial_refresh": false,
       "requires_business_evidence_refresh": true,
+      "known_financial_accession_count": 5260,
+      "submissions_cache_age_days": 0,
+      "priority_tier": 4,
+      "research_score": 0.0
+    },
+    {
+      "company_id": "company:US-CIK0000751365",
+      "cik": "0000751365",
+      "reason_codes": [
+        "NEW_FINANCIAL_FILING_ACCESSION"
+      ],
+      "latest_financial_filing": {
+        "form": "10-Q",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-10-31",
+        "accession_number": "0001628280-26-077668"
+      },
+      "pending_filings": [
+        {
+          "form": "10-Q",
+          "filing_date": "2026-12-07",
+          "report_date": "2026-10-31",
+          "accession_number": "0001628280-26-077668",
+          "requires_financial_refresh": true,
+          "requires_business_evidence_refresh": false
+        }
+      ],
+      "requires_financial_refresh": true,
+      "requires_business_evidence_refresh": false,
       "known_financial_accession_count": 5260,
       "submissions_cache_age_days": 0,
       "priority_tier": 4,
@@ -4754,6 +4812,36 @@
       "research_score": 0.0
     },
     {
+      "company_id": "company:US-CIK0001002590",
+      "cik": "0001002590",
+      "reason_codes": [
+        "NEW_FINANCIAL_FILING_ACCESSION",
+        "ANNUAL_BUSINESS_EVIDENCE_PENDING"
+      ],
+      "latest_financial_filing": {
+        "form": "10-K",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-09-30",
+        "accession_number": "0001193125-26-489707"
+      },
+      "pending_filings": [
+        {
+          "form": "10-K",
+          "filing_date": "2026-12-07",
+          "report_date": "2026-09-30",
+          "accession_number": "0001193125-26-489707",
+          "requires_financial_refresh": true,
+          "requires_business_evidence_refresh": true
+        }
+      ],
+      "requires_financial_refresh": true,
+      "requires_business_evidence_refresh": true,
+      "known_financial_accession_count": 5261,
+      "submissions_cache_age_days": 0,
+      "priority_tier": 4,
+      "research_score": 0.0
+    },
+    {
       "company_id": "company:US-CIK0001003078",
       "cik": "0001003078",
       "reason_codes": [
@@ -5728,93 +5816,6 @@
           "filing_date": "2026-04-30",
           "report_date": "2025-12-31",
           "accession_number": "0001132597-26-000132",
-          "requires_financial_refresh": false,
-          "requires_business_evidence_refresh": true
-        }
-      ],
-      "requires_financial_refresh": false,
-      "requires_business_evidence_refresh": true,
-      "known_financial_accession_count": 5257,
-      "submissions_cache_age_days": 0,
-      "priority_tier": 4,
-      "research_score": 0.0
-    },
-    {
-      "company_id": "company:US-CIK0001140859",
-      "cik": "0001140859",
-      "reason_codes": [
-        "ANNUAL_BUSINESS_EVIDENCE_PENDING"
-      ],
-      "latest_financial_filing": {
-        "form": "10-K",
-        "filing_date": "2026-11-24",
-        "report_date": "2026-09-30",
-        "accession_number": "0001140859-26-000044"
-      },
-      "pending_filings": [
-        {
-          "form": "10-K",
-          "filing_date": "2026-11-24",
-          "report_date": "2026-09-30",
-          "accession_number": "0001140859-26-000044",
-          "requires_financial_refresh": false,
-          "requires_business_evidence_refresh": true
-        }
-      ],
-      "requires_financial_refresh": false,
-      "requires_business_evidence_refresh": true,
-      "known_financial_accession_count": 5260,
-      "submissions_cache_age_days": 0,
-      "priority_tier": 4,
-      "research_score": 0.0
-    },
-    {
-      "company_id": "company:US-CIK0001144215",
-      "cik": "0001144215",
-      "reason_codes": [
-        "ANNUAL_BUSINESS_EVIDENCE_PENDING"
-      ],
-      "latest_financial_filing": {
-        "form": "10-K",
-        "filing_date": "2026-10-23",
-        "report_date": "2026-08-31",
-        "accession_number": "0001144215-26-000052"
-      },
-      "pending_filings": [
-        {
-          "form": "10-K",
-          "filing_date": "2026-10-23",
-          "report_date": "2026-08-31",
-          "accession_number": "0001144215-26-000052",
-          "requires_financial_refresh": false,
-          "requires_business_evidence_refresh": true
-        }
-      ],
-      "requires_financial_refresh": false,
-      "requires_business_evidence_refresh": true,
-      "known_financial_accession_count": 5260,
-      "submissions_cache_age_days": 0,
-      "priority_tier": 4,
-      "research_score": 0.0
-    },
-    {
-      "company_id": "company:US-CIK0001144800",
-      "cik": "0001144800",
-      "reason_codes": [
-        "ANNUAL_BUSINESS_EVIDENCE_PENDING"
-      ],
-      "latest_financial_filing": {
-        "form": "40-F",
-        "filing_date": "2026-02-27",
-        "report_date": "2025-12-31",
-        "accession_number": "0001144800-26-000015"
-      },
-      "pending_filings": [
-        {
-          "form": "40-F",
-          "filing_date": "2026-02-27",
-          "report_date": "2025-12-31",
-          "accession_number": "0001144800-26-000015",
           "requires_financial_refresh": false,
           "requires_business_evidence_refresh": true
         }
