@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 YAHOO_CHART_URL = (
     "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
-    "?interval=1d&range=1mo&events=history"
+    "?interval=1d&range=1mo&events=history%2Csplits"
 )
 
 
@@ -34,6 +34,12 @@ class DailyClose:
     currency: str | None
     exchange_timezone: str | None
     provider: str = "yahoo_finance"
+    previous_session_date: date | None = None
+    previous_close_comparable: Decimal | None = None
+    change_pct: Decimal | None = None
+    quality_status: str = "legacy"
+    split_factor: Decimal | None = None
+    split_effective_date: date | None = None
 
     def __post_init__(self) -> None:
         normalized = self.symbol.strip().upper()
@@ -47,6 +53,21 @@ class DailyClose:
         payload = asdict(self)
         payload["session_date"] = self.session_date.isoformat()
         payload["close"] = str(self.close)
+        payload["previous_session_date"] = (
+            self.previous_session_date.isoformat()
+            if self.previous_session_date else None
+        )
+        payload["split_effective_date"] = (
+            self.split_effective_date.isoformat()
+            if self.split_effective_date else None
+        )
+        for key in (
+            "previous_close_comparable",
+            "change_pct",
+            "split_factor",
+        ):
+            value = payload[key]
+            payload[key] = str(value) if value is not None else None
         return payload
 
 
@@ -155,7 +176,7 @@ def _parse_yahoo_close(
             close = Decimal(str(raw_close))
         except (InvalidOperation, ValueError):
             continue
-        if close > 0:
+        if close.is_finite() and close > 0:
             candidates.append((session_date, int(raw_ts), close))
     # Yahoo may publish a completed daily bar with close=None
     # while retaining the regular-session closing price in metadata.
@@ -207,8 +228,89 @@ def _parse_yahoo_close(
     if not candidates:
         raise PreviousCloseResponseError("Yahoo chart response has no completed positive close")
     session_date, _timestamp, close = max(candidates, key=lambda item: (item[0], item[1]))
+    earlier = [
+        item for item in candidates
+        if item[0] < session_date
+    ]
+
+    previous_date = None
+    comparable_close = None
+    change_pct = None
+    quality_status = "missing_previous"
+
+    if earlier:
+        previous_date, _, comparable_close = max(
+            earlier, key=lambda item: (item[0], item[1])
+        )
+        change_pct = (
+            (close / comparable_close - Decimal("1"))
+            * Decimal("100")
+        ).quantize(Decimal("0.0001"))
+
+        quality_status = (
+            "review_required"
+            if abs(change_pct) >= Decimal("30")
+            else "provider_comparable"
+        )
+
+    split_factor = None
+    split_effective_date = None
+
+    events = result.get("events")
+    splits = (
+        events.get("splits")
+        if isinstance(events, Mapping) else None
+    )
+
+    if previous_date and isinstance(splits, Mapping):
+        valid_splits = []
+
+        for event in splits.values():
+            if not isinstance(event, Mapping):
+                continue
+
+            try:
+                event_date = datetime.fromtimestamp(
+                    int(event["date"]),
+                    tz=timezone.utc,
+                ).astimezone(exchange_tz).date()
+
+                numerator = Decimal(str(event["numerator"]))
+                denominator = Decimal(str(event["denominator"]))
+
+                if (
+                    numerator.is_finite()
+                    and denominator.is_finite()
+                    and numerator > 0
+                    and denominator > 0
+                    and numerator != denominator
+                    and previous_date < event_date <= session_date
+                ):
+                    valid_splits.append(
+                        (event_date, numerator / denominator)
+                    )
+
+            except (
+                KeyError, TypeError, ValueError,
+                InvalidOperation, OverflowError, OSError
+            ):
+                continue
+
+        if valid_splits:
+            split_factor = Decimal("1")
+
+            for event_date, factor in sorted(valid_splits):
+                split_factor *= factor
+                split_effective_date = event_date
+
     return DailyClose(
         symbol=symbol,
+        split_factor=split_factor,
+        split_effective_date=split_effective_date,
+        previous_session_date=previous_date,
+        previous_close_comparable=comparable_close,
+        change_pct=change_pct,
+        quality_status=quality_status,
         session_date=session_date,
         close=close,
         currency=_text(meta.get("currency")),

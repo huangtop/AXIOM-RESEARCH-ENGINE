@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 from axiom_engine.market_price_cache import compact_market_row, market_rows, unpack_market_row
 from axiom_engine.previous_close import DailyClose, PreviousCloseError
+from axiom_engine.daily_return_quality import review_daily_return
 
 
 class PreviousCloseFetcher(Protocol):
@@ -153,7 +154,7 @@ class YahooDailyCloseArchive:
             path = self._session_path(session_date)
             existing = self._read_session(path)
             merged = dict(existing)
-            merged.update({symbol: close.to_dict() for symbol, close in session_rows.items()})
+            merged.update({symbol: _compact_daily_close(close) for symbol, close in session_rows.items()})
             if merged != existing or not path.exists():
                 self._atomic_json_write(path, {
                     "schema_version": "1.0", "provider": "yahoo_finance",
@@ -358,10 +359,11 @@ def refresh_yahoo_daily_closes(
             continue
         try:
             provider_attempted += 1
-            close = fetcher.previous_close(symbol, as_of=now)
+            close = _validate_daily_return(fetcher.previous_close(symbol, as_of=now))
+            close = _review_market_return(close, prior)
             provider_succeeded += 1
             observed[symbol] = close.session_date
-            if prior is None or close.session_date > prior.session_date or (close.session_date == prior.session_date and close.close != prior.close):
+            if prior is None or close.session_date >= prior.session_date:
                 successes.append(close)
             elif prior is not None and close.session_date < prior.session_date:
                 observed[symbol] = prior.session_date
@@ -382,10 +384,11 @@ def refresh_yahoo_daily_closes(
             retry_attempted += 1
             provider_attempted += 1
             try:
-                close = fetcher.previous_close(symbol, as_of=now)
-                provider_succeeded += 1
                 prior = archive.latest(symbol)
-                if prior is None or close.session_date > prior.session_date or (close.session_date == prior.session_date and close.close != prior.close):
+                close = _validate_daily_return(fetcher.previous_close(symbol, as_of=now))
+                close = _review_market_return(close, prior)
+                provider_succeeded += 1
+                if prior is None or close.session_date >= prior.session_date:
                     successes.append(close)
                 observed[symbol] = max(close.session_date, observed.get(symbol, date.min))
                 if observed[symbol] >= target:
@@ -413,6 +416,124 @@ def refresh_yahoo_daily_closes(
     )
 
 
+def _validate_daily_return(row: DailyClose) -> DailyClose:
+    """Reject multi-session returns as daily performance."""
+
+    if row.quality_status == "legacy":
+        return row
+
+    eastern = ZoneInfo("America/New_York")
+
+    session_open = datetime(
+        row.session_date.year,
+        row.session_date.month,
+        row.session_date.day,
+        9, 30,
+        tzinfo=eastern,
+    )
+
+    expected_previous = expected_us_session(session_open)
+
+    if row.previous_session_date is None:
+        return replace(
+            row,
+            change_pct=None,
+            quality_status="missing_previous",
+        )
+
+    if row.previous_session_date != expected_previous:
+        return replace(
+            row,
+            change_pct=None,
+            quality_status="session_gap",
+        )
+
+    return row
+
+
+
+def _compact_daily_close(row: DailyClose) -> dict:
+    payload = row.to_dict()
+
+    for key in (
+        "previous_session_date",
+        "previous_close_comparable",
+        "split_factor",
+        "split_effective_date",
+    ):
+        payload.pop(key, None)
+
+    if row.quality_status == "legacy":
+        payload.pop("change_pct", None)
+        payload.pop("quality_status", None)
+
+    elif (
+        row.quality_status == "provider_comparable"
+        and row.change_pct is not None
+    ):
+        payload.pop("quality_status", None)
+
+    return payload
+
+
+def _review_market_return(
+    row: DailyClose,
+    prior: DailyClose | None,
+) -> DailyClose:
+
+    if row.quality_status not in (
+        "provider_comparable",
+        "review_required",
+    ):
+        return row
+
+    if row.change_pct is None:
+        return replace(
+            row,
+            quality_status="missing_previous",
+        )
+
+    basis_changed = False
+
+    if (
+        prior is not None
+        and prior.session_date == row.previous_session_date
+        and row.previous_close_comparable is not None
+        and prior.close > 0
+    ):
+        basis_changed = (
+            abs(row.previous_close_comparable / prior.close - 1)
+            > Decimal("0.005")
+        )
+
+    requires_review = (
+        row.quality_status == "review_required"
+        or row.split_factor is not None
+        or basis_changed
+    )
+
+    if not requires_review:
+        return row
+
+    try:
+        import yfinance as yf
+
+        info = yf.Ticker(row.symbol).get_info()
+        review = review_daily_return(row, info)
+
+        status = review.get("status", "review_required")
+
+        return replace(row, quality_status=status)
+
+    except Exception:
+        # Fail closed for heatmap returns.
+        # Do not interrupt the daily market refresh.
+        return replace(
+            row,
+            quality_status="review_required",
+        )
+
+
 def _normalize_symbols(symbols: Iterable[str]) -> list[str]:
     result: list[str] = []
     seen: set[str] = set()
@@ -438,4 +559,33 @@ def _daily_close_from_dict(symbol: str, item: Mapping[str, object]) -> DailyClos
         currency=str(item["currency"]) if item.get("currency") else None,
         exchange_timezone=str(item["exchange_timezone"]) if item.get("exchange_timezone") else None,
         provider=str(item.get("provider") or "yahoo_finance"),
+        previous_session_date=(
+            date.fromisoformat(str(item["previous_session_date"]))
+            if item.get("previous_session_date") else None
+        ),
+        previous_close_comparable=(
+            Decimal(str(item["previous_close_comparable"]))
+            if item.get("previous_close_comparable") is not None
+            else None
+        ),
+        change_pct=(
+            Decimal(str(item["change_pct"]))
+            if item.get("change_pct") is not None else None
+        ),
+        quality_status=str(
+            item.get("quality_status")
+            or (
+                "provider_comparable"
+                if item.get("change_pct") is not None
+                else "legacy"
+            )
+        ),
+        split_factor=(
+            Decimal(str(item["split_factor"]))
+            if item.get("split_factor") is not None else None
+        ),
+        split_effective_date=(
+            date.fromisoformat(str(item["split_effective_date"]))
+            if item.get("split_effective_date") else None
+        ),
     )
