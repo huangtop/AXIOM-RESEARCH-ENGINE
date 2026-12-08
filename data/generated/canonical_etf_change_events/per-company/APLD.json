@@ -3,11 +3,58 @@
   "company_id": "company:US-CIK0001144879",
   "ticker": "APLD",
   "comparison": {
-    "previous_date": "2026-11-23",
-    "current_date": "2026-11-30"
+    "previous_date": "2026-11-30",
+    "current_date": "2026-12-07"
   },
   "coverage": "top_holdings_only",
-  "events": [],
+  "events": [
+    {
+      "canonical_event_id": "etf-change:71b4013adb2f6f90783e9b2c",
+      "source_event_id": null,
+      "etf_id": "US-DTCR",
+      "etf_ticker": "DTCR",
+      "holding_symbol": "APLD",
+      "security_id": "security:NASDAQ-APLD",
+      "company_id": "company:US-CIK0001144879",
+      "change_type": "WEIGHT_DECREASED",
+      "previous_weight": 0.0304885,
+      "current_weight": 0.0259659,
+      "delta_weight": -0.004522600000000002,
+      "previous_shares": null,
+      "current_shares": null,
+      "delta_shares": null,
+      "shares_status": "not_provided_by_source",
+      "previous_observed_at": "2026-11-30",
+      "current_observed_at": "2026-12-07",
+      "material": true,
+      "coverage": "top_holdings_only",
+      "official_membership_change": false,
+      "source": "ETF-ENGINE-V2 daily snapshot diff"
+    },
+    {
+      "canonical_event_id": "etf-change:c2e4220d2f181bc501bc6683",
+      "source_event_id": null,
+      "etf_id": "US-GCPU",
+      "etf_ticker": "GCPU",
+      "holding_symbol": "APLD",
+      "security_id": "security:NASDAQ-APLD",
+      "company_id": "company:US-CIK0001144879",
+      "change_type": "EXITED_TOP_HOLDINGS",
+      "previous_weight": 0.0472722,
+      "current_weight": null,
+      "delta_weight": -0.0472722,
+      "previous_shares": null,
+      "current_shares": null,
+      "delta_shares": null,
+      "shares_status": "not_provided_by_source",
+      "previous_observed_at": "2026-11-30",
+      "current_observed_at": "2026-12-07",
+      "material": true,
+      "coverage": "top_holdings_only",
+      "official_membership_change": false,
+      "source": "ETF-ENGINE-V2 daily snapshot diff"
+    }
+  ],
   "fund_observations": [
     {
       "etf_id": "US-DTCR",
@@ -19,7 +66,7 @@
       },
       "current": {
         "holding_symbol": "APLD",
-        "weight": 0.0304885,
+        "weight": 0.0259659,
         "shares": null
       },
       "observation_status": "observed"
@@ -32,11 +79,7 @@
         "weight": 0.0472722,
         "shares": null
       },
-      "current": {
-        "holding_symbol": "APLD",
-        "weight": 0.0472722,
-        "shares": null
-      },
+      "current": null,
       "observation_status": "observed"
     }
   ]

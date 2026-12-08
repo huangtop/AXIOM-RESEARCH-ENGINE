@@ -3,12 +3,93 @@
   "company_id": "company:US-CIK0001097864",
   "ticker": "ON",
   "comparison": {
-    "previous_date": "2026-11-23",
-    "current_date": "2026-11-30"
+    "previous_date": "2026-11-30",
+    "current_date": "2026-12-07"
   },
   "coverage": "top_holdings_only",
-  "events": [],
+  "events": [
+    {
+      "canonical_event_id": "etf-change:e592d95976e04069e6fa392e",
+      "source_event_id": null,
+      "etf_id": "US-FTXL",
+      "etf_ticker": "FTXL",
+      "holding_symbol": "ON",
+      "security_id": "security:NASDAQ-ON",
+      "company_id": "company:US-CIK0001097864",
+      "change_type": "ENTERED_TOP_HOLDINGS",
+      "previous_weight": null,
+      "current_weight": 0.0430269,
+      "delta_weight": 0.0430269,
+      "previous_shares": null,
+      "current_shares": null,
+      "delta_shares": null,
+      "shares_status": "not_provided_by_source",
+      "previous_observed_at": "2026-11-30",
+      "current_observed_at": "2026-12-07",
+      "material": true,
+      "coverage": "top_holdings_only",
+      "official_membership_change": false,
+      "source": "ETF-ENGINE-V2 daily snapshot diff"
+    },
+    {
+      "canonical_event_id": "etf-change:47c7507d7bf953bc1b598b7f",
+      "source_event_id": null,
+      "etf_id": "US-HUMM",
+      "etf_ticker": "HUMM",
+      "holding_symbol": "ON",
+      "security_id": "security:NASDAQ-ON",
+      "company_id": "company:US-CIK0001097864",
+      "change_type": "WEIGHT_INCREASED",
+      "previous_weight": 0.0546351,
+      "current_weight": 0.0580772,
+      "delta_weight": 0.0034421000000000035,
+      "previous_shares": null,
+      "current_shares": null,
+      "delta_shares": null,
+      "shares_status": "not_provided_by_source",
+      "previous_observed_at": "2026-11-30",
+      "current_observed_at": "2026-12-07",
+      "material": true,
+      "coverage": "top_holdings_only",
+      "official_membership_change": false,
+      "source": "ETF-ENGINE-V2 daily snapshot diff"
+    },
+    {
+      "canonical_event_id": "etf-change:094b1c7e6d42b15acdf868d0",
+      "source_event_id": null,
+      "etf_id": "US-XSD",
+      "etf_ticker": "XSD",
+      "holding_symbol": "ON",
+      "security_id": "security:NASDAQ-ON",
+      "company_id": "company:US-CIK0001097864",
+      "change_type": "EXITED_TOP_HOLDINGS",
+      "previous_weight": 0.0280045,
+      "current_weight": null,
+      "delta_weight": -0.0280045,
+      "previous_shares": null,
+      "current_shares": null,
+      "delta_shares": null,
+      "shares_status": "not_provided_by_source",
+      "previous_observed_at": "2026-11-30",
+      "current_observed_at": "2026-12-07",
+      "material": true,
+      "coverage": "top_holdings_only",
+      "official_membership_change": false,
+      "source": "ETF-ENGINE-V2 daily snapshot diff"
+    }
+  ],
   "fund_observations": [
+    {
+      "etf_id": "US-FTXL",
+      "etf_ticker": "FTXL",
+      "previous": null,
+      "current": {
+        "holding_symbol": "ON",
+        "weight": 0.0430269,
+        "shares": null
+      },
+      "observation_status": "observed"
+    },
     {
       "etf_id": "US-HUMM",
       "etf_ticker": "HUMM",
@@ -19,7 +100,7 @@
       },
       "current": {
         "holding_symbol": "ON",
-        "weight": 0.0546351,
+        "weight": 0.0580772,
         "shares": null
       },
       "observation_status": "observed"
@@ -32,11 +113,7 @@
         "weight": 0.0280045,
         "shares": null
       },
-      "current": {
-        "holding_symbol": "ON",
-        "weight": 0.0280045,
-        "shares": null
-      },
+      "current": null,
       "observation_status": "observed"
     }
   ]
