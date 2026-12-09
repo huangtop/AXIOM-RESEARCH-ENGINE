@@ -45,6 +45,12 @@ MODEL_ASSUMPTION_KEYS = {
     "forward_pb": "target_forward_pb",
 }
 
+MILESTONE_ASSUMPTION_KEYS = (
+    "milestone_success_probability",
+    "milestone_success_value_per_share",
+    "milestone_failure_value_per_share",
+)
+
 SCENARIO_MULTIPLIERS = {
     "bear": Decimal("0.85"),
     "base": Decimal("1.00"),
@@ -197,6 +203,7 @@ def build_unified_valuation(
     dcf_policy: Mapping[str, Any],
     assumption_roles: Mapping[str, str] | None = None,
     reference_price: Mapping[str, Any] | None = None,
+    operating_scenario: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Phase-1 unified valuation service.
 
@@ -230,11 +237,116 @@ def build_unified_valuation(
 
         assumption_key = MODEL_ASSUMPTION_KEYS.get(name)
         role = assumption_roles.get(assumption_key or "", "independent")
-        independent = role != "market_anchored"
-        if not independent:
+        independent = not (
+            str(role).startswith("market_anchored")
+            or role == "external_reference"
+        )
+
+        if name == "milestone":
+            milestone_roles = {
+                assumption_roles.get(key)
+                for key in MILESTONE_ASSUMPTION_KEYS
+            }
+
+            probability = _d(
+                assumptions.get(
+                    "milestone_success_probability"
+                )
+            )
+
+            success = _d(
+                assumptions.get(
+                    "milestone_success_value_per_share"
+                )
+            )
+
+            failure = _d(
+                assumptions.get(
+                    "milestone_failure_value_per_share"
+                )
+            )
+
+            valid_values = (
+                probability is not None
+                and success is not None
+                and failure is not None
+                and probability.is_finite()
+                and success.is_finite()
+                and failure.is_finite()
+                and Decimal("0") <= probability <= Decimal("1")
+                and success > failure >= Decimal("0")
+            )
+
+            scenario = operating_scenario or {}
+
+            scenario_revenue = _d(
+                scenario.get("terminal_revenue")
+            )
+
+            scenario_shares = _d(
+                scenario.get("terminal_diluted_shares")
+            )
+
+            scenario_debt = _d(
+                scenario.get("terminal_net_debt")
+            )
+
+            scenario_failure = _d(
+                scenario.get("failure_value_per_share")
+            )
+
+            evidence = scenario.get("evidence_ids") or []
+
+            scenario_valid = (
+                scenario_revenue is not None
+                and scenario_revenue.is_finite()
+                and scenario_revenue > 0
+                and scenario_shares is not None
+                and scenario_shares.is_finite()
+                and scenario_shares > 0
+                and scenario_debt is not None
+                and scenario_debt.is_finite()
+                and scenario_failure is not None
+                and scenario_failure == failure
+                and isinstance(evidence, list)
+                and bool(evidence)
+                and all(
+                    isinstance(item, str) and item.strip()
+                    for item in evidence
+                )
+            )
+
+            verified = (
+                milestone_roles == {"research_verified"}
+                and valid_values
+            )
+
+            policy_eligible = (
+                milestone_roles == {"policy_derived"}
+                and valid_values
+                and scenario_valid
+            )
+
+            independent = verified or policy_eligible
+
+            role = (
+                "research_verified" if verified
+                else "policy_derived" if policy_eligible
+                else "unverified_milestone"
+            )
+
+        if not independent and name != "milestone":
             market_anchored.append(name)
 
         suitability = family_priors.get(family, Decimal("0"))
+
+        if (
+            name == "milestone"
+            and independent
+            and archetype == "loss_making_or_pre_profit"
+        ):
+            suitability = Decimal("1.80")
+
         if status != "calculated" or fair_value is None or fair_value <= 0:
             suitability = Decimal("0")
 
@@ -328,6 +440,13 @@ def build_unified_valuation(
         else "medium" if len(included) >= 2
         else "low"
     )
+
+    if (
+        "milestone" in included
+        and prepared["milestone"].get("assumption_role")
+            == "policy_derived"
+    ):
+        confidence = "low"
 
     return {
         "contract_version": "unified-valuation.v1",

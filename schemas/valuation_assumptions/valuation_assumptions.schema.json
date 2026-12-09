@@ -4,23 +4,220 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["company_id", "policy_version", "evidence_ids", "assumptions"],
+    "required": [
+      "company_id",
+      "policy_version",
+      "evidence_ids",
+      "assumptions"
+    ],
     "properties": {
-      "company_id": {"type": "string", "minLength": 1},
-      "policy_version": {"type": "string", "minLength": 1},
-      "evidence_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+      "company_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "policy_version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "evidence_ids": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "assumption_roles": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
       "assumptions": {
         "type": "object",
         "properties": {
-          "target_forward_pe": {"type": "number", "exclusiveMinimum": 0},
-          "target_peg": {"type": "number", "exclusiveMinimum": 0},
-          "target_forward_ps": {"type": "number", "exclusiveMinimum": 0},
-          "target_ev_ebitda": {"type": "number", "exclusiveMinimum": 0},
-          "target_forward_pb": {"type": "number", "exclusiveMinimum": 0},
-          "milestone_success_probability": {"type": "number", "minimum": 0, "maximum": 1},
-          "milestone_success_value_per_share": {"type": "number", "minimum": 0},
-          "milestone_failure_value_per_share": {"type": "number", "minimum": 0}
+          "target_forward_pe": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "target_peg": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "target_forward_ps": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "target_ev_ebitda": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "target_forward_pb": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "milestone_success_probability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "milestone_success_value_per_share": {
+            "type": "number",
+            "minimum": 0
+          },
+          "milestone_failure_value_per_share": {
+            "type": "number",
+            "minimum": 0
+          }
         },
+        "additionalProperties": false
+      },
+      "operating_scenario": {
+        "type": "object",
+        "properties": {
+          "terminal_revenue": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "capacity_mw": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "capacity_factor": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "power_price_per_mwh": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "terminal_net_debt": {
+            "type": "number"
+          },
+          "terminal_diluted_shares": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "failure_value_per_share": {
+            "type": "number",
+            "minimum": 0
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "terminal_net_debt",
+          "failure_value_per_share",
+          "evidence_ids"
+        ],
+        "additionalProperties": false
+      },
+      "project_plan": {
+        "type": "object",
+        "properties": {
+          "agreement_capacity_mw": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "capacity_factor": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "power_price_per_mwh": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minimum_cash_reserve": {
+            "type": "number",
+            "minimum": 0
+          },
+          "failure_value_per_share": {
+            "type": "number",
+            "minimum": 0
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "annual_schedule": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "commissioned_capacity_mw": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "construction_capex": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "operating_cash_flow": {
+                  "type": "number"
+                },
+                "debt_draw": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "debt_repayment": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "interest_paid": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "equity_raise": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "equity_issue_price": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "year",
+                "commissioned_capacity_mw",
+                "construction_capex",
+                "operating_cash_flow",
+                "debt_draw",
+                "debt_repayment",
+                "interest_paid",
+                "equity_raise",
+                "equity_issue_price"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "agreement_capacity_mw",
+          "capacity_factor",
+          "power_price_per_mwh",
+          "minimum_cash_reserve",
+          "failure_value_per_share",
+          "evidence_ids",
+          "annual_schedule"
+        ],
         "additionalProperties": false
       }
     },
