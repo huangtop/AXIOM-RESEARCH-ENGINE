@@ -466,9 +466,18 @@ def build_multiple_policy(
             "target_forward_pb": positive(snapshot.get("price_to_book")),
         }
         bounded = {
-            key: float(value)
+            key: (
+                min(float(value), roll_forward_bounds[key][1])
+                if key == "target_forward_ps"
+                else float(value)
+            )
             for key, value in observed.items()
-            if value is not None and roll_forward_bounds[key][0] <= float(value) <= roll_forward_bounds[key][1]
+            if value is not None
+            and roll_forward_bounds[key][0] <= float(value)
+            and (
+                key == "target_forward_ps"
+                or float(value) <= roll_forward_bounds[key][1]
+            )
         }
         if not bounded:
             continue
