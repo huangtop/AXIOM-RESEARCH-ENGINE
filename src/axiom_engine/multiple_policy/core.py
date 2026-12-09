@@ -402,7 +402,7 @@ def build_multiple_policy(
 
     roll_forward_bounds = {
         "target_forward_pe": (1.0, 500.0),
-        "target_forward_ps": (0.05, 100.0),
+        "target_forward_ps": (0.05, 1000.0),
         "target_ev_ebitda": (0.5, 250.0),
         "target_forward_pb": (0.1, 100.0),
     }
