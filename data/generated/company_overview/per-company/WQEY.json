@@ -1,0 +1,115 @@
+{
+  "schema_version": "canonical-company-overview.v031c.6",
+  "company_id": "company:US-CIK0001738699",
+  "ticker": "WQEY",
+  "ticker_aliases": [
+    "WQEY"
+  ],
+  "display_name": "WISeQey Corp",
+  "status": "classified",
+  "official_industry": null,
+  "primary_business": {
+    "status": "offering_only",
+    "taxonomy_layer": "primary_business",
+    "classification_source": "SEC_ITEM1_OFFERING_EVIDENCE",
+    "division": null,
+    "category": null,
+    "category_evidence_status": "offering_context_only",
+    "industry": null,
+    "offering_roles": [
+      "service"
+    ],
+    "offering_evidence_count": 1,
+    "offering_evidence": [
+      {
+        "business_evidence_id": "business-evidence:SEC-0001104659-26-053033",
+        "provenance_id": "provenance:SEC-FILING-0001104659-26-053033-f6d8d566db081e57",
+        "accession_number": "0001104659-26-053033",
+        "filing_date": "2026-04-30",
+        "offering_role": "service",
+        "confidence": 0.88,
+        "statement": "As a provider of digital identities and security services, WISeID offers solutions to protect electronic transactions and data in multiple use cases.",
+        "start_character": 134313,
+        "end_character": 134462
+      }
+    ]
+  },
+  "primary_business_lock": {
+    "status": "locked",
+    "update_mode": "manual_reclassification_only",
+    "classification_scope": "primary_business",
+    "classification_source": "SEC_ITEM1_OFFERING_EVIDENCE"
+  },
+  "market_classification": {
+    "status": "classified",
+    "taxonomy_layer": "primary_business",
+    "lock_status": "locked",
+    "update_mode": "manual_reclassification_only",
+    "division": null,
+    "category": null,
+    "industry": null
+  },
+  "thematic_classification": {
+    "status": "classified",
+    "taxonomy_layer": "axiom_theme_sector",
+    "reason_code": null
+  },
+  "routing": {
+    "status": "routed",
+    "source": "locked_primary_business",
+    "primary_business_category_id": null,
+    "thematic": {
+      "status": "evidence_required",
+      "domain": "general_business",
+      "requires_thematic_evidence": true,
+      "auto_publish_from_primary_business": false,
+      "reason_code": "LOCKED_PRIMARY_BUSINESS_CATEGORY_UNRESOLVED"
+    },
+    "valuation": {
+      "status": "routed",
+      "archetype": "general_operating_company",
+      "preferred_model_families": [
+        "forward_earnings",
+        "enterprise_operations",
+        "forward_revenue"
+      ],
+      "deprioritized_model_families": [
+        "event_probability"
+      ],
+      "reason_code": "LOCKED_PRIMARY_BUSINESS_CATEGORY_UNRESOLVED"
+    }
+  },
+  "path": {
+    "theme": {
+      "id": "theme:advanced_semiconductors",
+      "name": "Advanced Semiconductors",
+      "display_name_zh_tw": "先進半導體",
+      "confidence": 0.8939
+    },
+    "sector": {
+      "id": "sector:semiconductors",
+      "name": "Semiconductors",
+      "display_name_zh_tw": "半導體",
+      "confidence": 0.9121
+    },
+    "company": {
+      "company_id": "company:US-CIK0001738699",
+      "ticker": "WQEY",
+      "display_name": "WISeQey Corp"
+    }
+  },
+  "evidence": [
+    {
+      "business_evidence_id": "business-evidence:SEC-0001104659-26-053033",
+      "form": "20-F",
+      "filing_date": "2026-04-30",
+      "document_url": "https://www.sec.gov/Archives/edgar/data/1738699/000110465926053033/tmb-20251231x20f.htm",
+      "text_sha256": "87a9332721116523583d8ddbc160183bc6e0580053af49e4ec7e9923908cab06"
+    }
+  ],
+  "reason_code": null,
+  "classification_lock": {
+    "status": "locked",
+    "update_mode": "manual_override_only"
+  }
+}

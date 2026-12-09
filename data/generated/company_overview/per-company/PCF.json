@@ -7,7 +7,17 @@
   ],
   "display_name": "High Income Securities Fund Common Stock",
   "status": "awaiting_business_evidence",
-  "official_industry": null,
+  "official_industry": {
+    "classification_id": "classification:SEC-SIC-0000810943-0000",
+    "scheme": "SEC_SIC",
+    "code": "0000",
+    "label": null,
+    "authority": "U.S. Securities and Exchange Commission",
+    "observed_at": "2026-12-08T10:20:27.384926+00:00",
+    "provenance_ids": [
+      "provenance:SEC-SUBMISSIONS-0000810943-3ae110f4c519b7c2"
+    ]
+  },
   "primary_business": {
     "status": "official_only",
     "taxonomy_layer": "primary_business",
@@ -102,28 +112,30 @@
     }
   },
   "primary_business_shadow_candidate": {
-    "status": "identity_only",
+    "status": "official_only",
     "taxonomy_layer": "primary_business",
-    "classification_source": "CANONICAL_COMPANY_IDENTITY",
+    "classification_source": "SEC_SIC",
     "division": {
-      "id": "finance_insurance_real_estate",
-      "name": "Finance, Insurance and Real Estate"
+      "id": "other_or_unclassified",
+      "name": "Other or Unclassified"
     },
     "category": {
-      "id": "investment_fund",
-      "name": "Investment Fund",
-      "source": "CANONICAL_COMPANY_IDENTITY",
-      "source_code": "INVESTMENT_FUND"
+      "id": "other_or_unclassified",
+      "name": "Other or Unclassified",
+      "source": "SEC_SIC",
+      "source_code": "0000"
     },
-    "category_evidence_status": "canonical_identity_only",
+    "category_evidence_status": "official_only",
     "industry": {
-      "classification_id": null,
-      "scheme": "CANONICAL_COMPANY_IDENTITY",
-      "code": "INVESTMENT_FUND",
-      "label": "Investment Fund",
-      "authority": "AXIOM canonical company registry",
-      "observed_at": null,
-      "provenance_ids": []
+      "classification_id": "classification:SEC-SIC-0000810943-0000",
+      "scheme": "SEC_SIC",
+      "code": "0000",
+      "label": null,
+      "authority": "U.S. Securities and Exchange Commission",
+      "observed_at": "2026-12-08T10:20:27.384926+00:00",
+      "provenance_ids": [
+        "provenance:SEC-SUBMISSIONS-0000810943-3ae110f4c519b7c2"
+      ]
     },
     "offering_roles": [],
     "offering_evidence_count": 0,
