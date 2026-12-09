@@ -168,7 +168,6 @@ def _publication_valuation(valuation: Any) -> dict[str, Any]:
             "selected_model",
             "preferred_model",
             "fair_value",
-            "confidence",
         ),
     )
 
@@ -195,67 +194,6 @@ def _publication_valuation(valuation: Any) -> dict[str, Any]:
                 projected["unified_contract"] = {
                     "scenarios": projected_scenarios
                 }
-
-    milestone = valuation.get("milestone_research")
-
-    if isinstance(milestone, Mapping):
-        projected_milestone = _pick(
-            milestone,
-            (
-                "policy_version",
-                "status",
-                "reason_code",
-                "assumption_role",
-                "included_in_independent_aggregation",
-                "fair_value",
-                "effective_weight",
-            ),
-        )
-
-        assumptions = milestone.get("assumptions")
-
-        if isinstance(assumptions, Mapping):
-            projected_milestone["assumptions"] = _pick(
-                assumptions,
-                (
-                    "milestone_success_probability",
-                    "milestone_success_value_per_share",
-                    "milestone_failure_value_per_share",
-                ),
-            )
-
-        scenario = milestone.get("operating_scenario")
-
-        if isinstance(scenario, Mapping):
-            projected_milestone["operating_scenario"] = _pick(
-                scenario,
-                (
-                    "terminal_revenue",
-                    "terminal_net_debt",
-                    "terminal_diluted_shares",
-                    "failure_value_per_share",
-                    "capacity_mw",
-                    "capacity_factor",
-                    "power_price_per_mwh",
-                    "evidence_ids",
-                ),
-            )
-
-        projected["milestone_research"] = projected_milestone
-
-    if isinstance(unified, Mapping):
-        headline = unified.get("headline")
-
-        if isinstance(headline, Mapping):
-            projected.setdefault("unified_contract", {})
-            projected["unified_contract"]["headline"] = _pick(
-                headline,
-                (
-                    "dominant_model",
-                    "dominant_family",
-                    "confidence",
-                ),
-            )
 
     return projected
 
@@ -331,50 +269,6 @@ def _publication_valuation_card(card: Mapping[str, Any]) -> dict[str, Any]:
     projected_valuation = _publication_valuation(card.get("valuation"))
     if projected_valuation:
         projected["valuation"] = projected_valuation
-
-    references = (
-        (card.get("valuation") or {}).get("reference_values")
-        or card.get("reference_values")
-    )
-
-    if isinstance(references, Mapping):
-        adjusted = references.get(
-            "consensus_adjusted_reference"
-        )
-
-        if isinstance(adjusted, Mapping):
-            projected["reference_values"] = {
-                "consensus_adjusted_reference": _pick(
-                    adjusted,
-                    (
-                        "status",
-                        "reason_code",
-                        "policy_version",
-                        "label",
-                        "fair_value",
-                        "independent_fair_value",
-                        "analyst_target",
-                        "analyst_target_present_value",
-                        "analyst_count",
-                        "analyst_weight",
-                        "consensus_weight",
-                        "independent_weight",
-                        "coverage_score",
-                        "freshness_score",
-                        "snapshot_freshness_score",
-                        "aggregation_role",
-                        "target_horizon_assumed_years",
-                        "target_discount_rate",
-                        "maximum_policy_weight",
-                        "confidence",
-                        "assumption_role",
-                        "included_in_independent_aggregation",
-                        "snapshot_age_days",
-                        "effective_weight_cap",
-                        "dispersion_status",
-                    ),
-                )
-            }
 
     return projected
 

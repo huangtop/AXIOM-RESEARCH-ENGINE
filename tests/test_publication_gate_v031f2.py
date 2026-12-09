@@ -99,11 +99,7 @@ def test_publication_valuation_card_is_frontend_allowlist_not_full_market_copy()
     assert "aggregation" not in valuation
 
     unified = valuation.get("unified_contract") or {}
-    assert set(unified).issubset({"scenarios", "headline"})
-    headline = unified.get("headline") or {}
-    assert set(headline).issubset(
-        {"dominant_model", "dominant_family", "confidence"}
-    )
+    assert set(unified).issubset({"scenarios"})
     for scenario in (unified.get("scenarios") or {}).values():
         assert set(scenario).issubset({"fair_value"})
 

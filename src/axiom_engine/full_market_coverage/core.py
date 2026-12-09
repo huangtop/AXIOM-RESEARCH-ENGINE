@@ -267,160 +267,6 @@ def _retired_dual_fy_legacy_models(snapshot: Mapping[str, Any], financials: Mapp
 
 
 
-
-def _milestone_consensus_reference(
-    milestone_model,
-    snapshot,
-    analyst_target,
-):
-    """V2.1 external research reference.
-
-    Never changes independent valuation weights.
-    """
-
-    from datetime import datetime, timezone
-    from decimal import Decimal, InvalidOperation
-
-    def number(value):
-        try:
-            result = Decimal(str(value))
-            return result if result.is_finite() else None
-        except (InvalidOperation, ValueError, TypeError):
-            return None
-
-    def unavailable(reason):
-        return {
-            "status": "unavailable",
-            "policy_version": "milestone-consensus.v2.1",
-            "reason_code": reason,
-            "aggregation_role": "external_reference",
-            "included_in_independent_aggregation": False,
-        }
-
-    snapshot = snapshot or {}
-    milestone_model = milestone_model or {}
-    analyst_target = analyst_target or {}
-
-    if (
-        milestone_model.get("status") != "calculated"
-        or milestone_model.get("assumption_role") not in {"research_verified", "policy_derived"}
-        or milestone_model.get(
-            "included_in_independent_aggregation"
-        ) is not True
-    ):
-        return unavailable(
-            "MILESTONE_NOT_RESEARCH_VERIFIED"
-        )
-
-    independent = number(
-        milestone_model.get("fair_value")
-    )
-
-    target = number(analyst_target.get("value"))
-
-    count = number(snapshot.get("analyst_count"))
-
-    if (
-        independent is None or independent <= 0
-        or target is None or target <= 0
-        or count is None or count < 3
-    ):
-        return unavailable(
-            "INSUFFICIENT_CONSENSUS_INPUTS"
-        )
-
-    try:
-        fetched_at = datetime.fromisoformat(
-            str(snapshot.get("fetched_at"))
-            .replace("Z", "+00:00")
-        )
-
-        if fetched_at.tzinfo is None:
-            return unavailable(
-                "MISSING_CONSENSUS_TIMEZONE"
-            )
-
-        age = (
-            datetime.now(timezone.utc) - fetched_at
-        ).days
-
-    except (ValueError, TypeError):
-        return unavailable(
-            "MISSING_CONSENSUS_FETCH_DATE"
-        )
-
-    if age < 0 or age >= 90:
-        return unavailable(
-            "CONSENSUS_SNAPSHOT_STALE"
-        )
-
-    coverage = min(
-        Decimal("1"),
-        count / Decimal("15")
-    )
-
-    freshness = (
-        Decimal("1")
-        if age <= 30
-        else Decimal(90 - age) / Decimal("60")
-    )
-
-    # Dispersion is not yet available from
-    # the verified snapshot contract.
-    # Use a conservative 20% effective cap.
-
-    weight = (
-        Decimal("0.20")
-        * coverage
-        * freshness
-    )
-
-    independent_weight = Decimal("1") - weight
-
-    # Provisional 12-month target convention.
-    # This is a policy assumption, not a
-    # verified horizon for each analyst report.
-
-    target_present_value = target / Decimal("1.12")
-
-    adjusted = (
-        independent * independent_weight
-        + target_present_value * weight
-    )
-
-    def fmt(value):
-        return format(
-            value.quantize(Decimal("0.000001")),
-            "f"
-        )
-
-    return {
-        "status": "calculated",
-        "policy_version": "milestone-consensus.v2.1",
-        "label": "consensus_adjusted_reference",
-        "aggregation_role": "external_reference",
-        "included_in_independent_aggregation": False,
-        "independent_fair_value": fmt(independent),
-        "analyst_target": fmt(target),
-        "analyst_target_present_value": fmt(
-            target_present_value
-        ),
-        "fair_value": fmt(adjusted),
-        "independent_weight": fmt(independent_weight),
-        "consensus_weight": fmt(weight),
-        "analyst_count": int(count),
-        "snapshot_age_days": age,
-        "coverage_score": fmt(coverage),
-        "snapshot_freshness_score": fmt(freshness),
-        "target_horizon_assumed_years": 1,
-        "target_discount_rate": "0.12",
-        "dispersion_status": "unavailable",
-        "maximum_policy_weight": "0.30",
-        "effective_weight_cap": "0.20",
-        "confidence": "provisional",
-    }
-
-
 def _dual_fy_seven_models(
     snapshot: Mapping[str, Any],
     financials: Mapping[str, Any],
@@ -429,7 +275,6 @@ def _dual_fy_seven_models(
     dcf_policy: Mapping[str, Any],
     *,
     ev_ebitda_model: Mapping[str, Any] | None = None,
-    milestone_model: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     annual = snapshot.get("annual_estimates") or {}
     if not isinstance(annual, Mapping):
@@ -490,6 +335,13 @@ def _dual_fy_seven_models(
         or Decimal("5.5")
     )
     target_peg = num(assumptions.get("target_peg"))
+    success_probability = (
+        num(assumptions.get("milestone_success_probability")) or Decimal("0.5")
+    )
+    success_probability = max(
+        Decimal("0"),
+        min(Decimal("1"), success_probability),
+    )
 
     dcf_value = None
     if fcf is not None and shares is not None and shares > 0:
@@ -538,29 +390,6 @@ def _dual_fy_seven_models(
             dcf_policy=dcf_policy,
         )["ev_ebitda"]
     ev_value = num(ev_ebitda_model.get("fair_value"))
-
-    # Milestone must use independent research assumptions.
-    # Never derive fair value from the current market price.
-    milestone_model = milestone_model or {}
-
-    milestone_eligible = (
-        milestone_model.get("status") == "calculated"
-        and milestone_model.get("assumption_role") in {"research_verified", "policy_derived"}
-        and milestone_model.get(
-            "included_in_independent_aggregation"
-        ) is True
-    )
-
-    milestone_value = (
-        num(milestone_model.get("fair_value"))
-        if milestone_eligible
-        else None
-    )
-
-    milestone_reason = (
-        milestone_model.get("reason_code")
-        or "MILESTONE_RESEARCH_NOT_VERIFIED"
-    )
 
     peg_growth, peg_growth_basis = _forward_fundamental_peg_growth(annual)
 
@@ -630,6 +459,15 @@ def _dual_fy_seven_models(
             else None
         )
 
+        milestone_value = (
+            price
+            * (
+                Decimal("3") * success_probability
+                + Decimal("0.5") * (Decimal("1") - success_probability)
+            )
+            if price is not None
+            else pe_value
+        )
         dcf_out = dcf_value
 
         models = {
@@ -656,11 +494,7 @@ def _dual_fy_seven_models(
                 pb_value,
                 reason_code="BOOK_VALUE_PER_SHARE_UNAVAILABLE",
             ),
-            "milestone": model(
-                milestone_value,
-                note="Shared canonical milestone valuation; not a fiscal-year forecast",
-                reason_code=milestone_reason,
-            ),
+            "milestone": model(milestone_value),
         }
 
         models["forward_pe"]["target_multiple"] = (
@@ -1332,9 +1166,6 @@ def build_full_market_coverage(
                 "as_of_date": market.get("as_of_date"),
                 "source": "full_market_coverage.market",
             },
-            operating_scenario=(
-                company_assumption_row.get("operating_scenario")
-            ),
         )
         models = unified["models"]
         aggregate = _compat_aggregate_from_unified(unified)
@@ -1381,7 +1212,6 @@ def build_full_market_coverage(
             market,
             dcf_policy,
             ev_ebitda_model=unified["models"]["ev_ebitda"],
-            milestone_model=unified["models"]["milestone"],
         )
 
 
@@ -1434,53 +1264,6 @@ def build_full_market_coverage(
                 "total_model_count": 7,
                 "fair_value": aggregate["fair_value"],
                 "unified_contract": unified,
-                "primary_model": (
-                    unified["headline"].get("dominant_model")
-                ),
-                "confidence": (
-                    unified["headline"].get("confidence")
-                ),
-                "milestone_research": {
-                    "policy_version": "milestone.v2.1",
-                    "status": (
-                        unified["models"]["milestone"].get("status")
-                    ),
-                    "reason_code": (
-                        unified["models"]["milestone"].get(
-                            "reason_code"
-                        )
-                    ),
-                    "assumption_role": (
-                        unified["models"]["milestone"].get(
-                            "assumption_role"
-                        )
-                    ),
-                    "included_in_independent_aggregation": (
-                        unified["models"]["milestone"].get(
-                            "included_in_independent_aggregation"
-                        )
-                    ),
-                    "fair_value": (
-                        unified["models"]["milestone"].get(
-                            "fair_value"
-                        )
-                    ),
-                    "effective_weight": (
-                        unified["models"]["milestone"].get(
-                            "effective_weight"
-                        )
-                    ),
-                    "assumptions": {
-                        key: value
-                        for key, value in company_assumptions.items()
-                        if key.startswith("milestone_")
-                    },
-                    "operating_scenario": (
-                        company_assumption_row.get(
-                            "operating_scenario"
-                        )
-                    ),
-                },
                 "aggregation_version": "unified-dynamic-weight.v1",
                 "routing_version": "unified-valuation-routing.v1",
                 "routing": {
@@ -1500,12 +1283,6 @@ def build_full_market_coverage(
                 "aggregation": aggregate["aggregation"],
                 "reference_values": {
                     "analyst_consensus_target": analyst_target,
-                    "consensus_adjusted_reference":
-                        _milestone_consensus_reference(
-                            unified["models"]["milestone"],
-                            snapshot_row,
-                            analyst_target,
-                        ),
                 },
                 "model_diagnostics": aggregate["model_diagnostics"],
                 "models": models,
