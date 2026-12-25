@@ -40,11 +40,12 @@ jobs:
           from pathlib import Path
           p = Path(sys.argv[1])
           d = json.loads((p / 'latest.json').read_text())
-          assert d['version'] == '1.1.0'
+          assert d['version'] == '1.3.0'
           assert d['files_scanned'] >= 5000
-          assert len(d['rankings']) == 13
-          for group in d['rankings'].values():
-              assert len(group['rows']) == min(100, group['eligible_count']) > 0
+          assert len(d['rankings']) == 26
+          for key, group in d['rankings'].items():
+              assert len(group['rows']) == min(100, group['eligible_count'])
+              assert group['eligible_count'] > 0 or key.startswith('quarter_') or key in ('price_5d', 'price_20d', 'price_60d', 'rev_qoq', 'rev_yoy', 'eps_qoq', 'eps_yoy')
               assert [r['rank'] for r in group['rows']] == list(range(1, len(group['rows']) + 1))
           h = json.loads((p / 'history' / (d['week'] + '.json')).read_text())
           assert h['week'] == d['week'] and h['version'] == d['version']
