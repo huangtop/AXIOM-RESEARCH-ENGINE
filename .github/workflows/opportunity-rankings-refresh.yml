@@ -1,0 +1,69 @@
+name: Weekly Opportunity Rankings
+
+on:
+  schedule:
+    - cron: '0 2 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: opportunity-rankings-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build weekly rankings
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest=data/generated/opportunity_rankings
+          out="$RUNNER_TEMP/opportunity-rankings"
+          mkdir -p "$out/history"
+          if [ -d "$dest/history" ]; then
+            cp -a "$dest/history/." "$out/history/"
+          fi
+          python3 scripts/build_opportunity_rankings.py --output "$out"
+          python3 - "$out" <<'PY'
+          import json, sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          d = json.loads((p / 'latest.json').read_text())
+          assert d['version'] == '1.1.0'
+          assert d['files_scanned'] >= 5000
+          assert len(d['rankings']) == 13
+          for group in d['rankings'].values():
+              assert len(group['rows']) == min(100, group['eligible_count']) > 0
+              assert [r['rank'] for r in group['rows']] == list(range(1, len(group['rows']) + 1))
+          h = json.loads((p / 'history' / (d['week'] + '.json')).read_text())
+          assert h['week'] == d['week'] and h['version'] == d['version']
+          for key, group in d['rankings'].items():
+              assert len(h['ranks'][key]) == group['eligible_count']
+              assert all(h['ranks'][key][r['company_id']] == r['rank'] for r in group['rows'])
+          PY
+          mkdir -p "$dest/history"
+          cp "$out/latest.json" "$dest/latest.json"
+          cp "$out/history/"*.json "$dest/history/"
+      - name: Publish rankings to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/generated/opportunity_rankings/latest.json data/generated/opportunity_rankings/history/
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m 'chore: refresh weekly opportunity rankings'
+          git push origin HEAD:main
