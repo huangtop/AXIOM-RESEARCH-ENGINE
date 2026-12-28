@@ -40,9 +40,20 @@ jobs:
           from pathlib import Path
           p = Path(sys.argv[1])
           d = json.loads((p / 'latest.json').read_text())
-          assert d['version'] == '1.3.0'
+          assert d['version'] == '1.4.1'
           assert d['files_scanned'] >= 5000
           assert len(d['rankings']) == 26
+          # Reject any composite rank with an unverified annual baseline.
+          assert all(
+              r['fiscal_validation_status'] == 'consecutive_fiscal_years'
+              and r['revenue_baseline_valid']
+              and r['eps_baseline_valid']
+              and r['rev_accel'] is not None
+              and r['eps_accel'] is not None
+              and r['fiscal_year_current'] == r['actual_fiscal_year'] + 1
+              and r['fiscal_year_next'] == r['fiscal_year_current'] + 1
+              for r in d['rankings']['score']['rows']
+          )
           for key, group in d['rankings'].items():
               assert len(group['rows']) == min(100, group['eligible_count'])
               assert group['eligible_count'] > 0 or key.startswith('quarter_') or key in ('price_5d', 'price_20d', 'price_60d', 'rev_qoq', 'rev_yoy', 'eps_qoq', 'eps_yoy')

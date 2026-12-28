@@ -86,6 +86,7 @@ jobs:
       - name: Rebuild per-company valuation and publication artifacts
         if: steps.gate.outputs.should_refresh == 'true'
         run: |
+          python scripts/build_bank_financial_evidence.py
           python scripts/build_full_market_coverage.py
           python scripts/build_coverage_policy.py
           python scripts/build_publication_catalog.py

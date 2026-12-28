@@ -12,6 +12,7 @@ from axiom_engine.corporate_action_basis import reconcile_corporate_action_basis
 from axiom_engine.coverage_policy import CoveragePolicyService
 from axiom_engine.market_price_cache import market_rows, unpack_market_row
 from axiom_engine.unified_valuation import build_unified_valuation
+from axiom_engine.full_market_coverage.bank_normalization import normalize_bank_inputs
 from axiom_engine.seven_model_valuation.core import calculate_seven_models
 
 
@@ -724,6 +725,7 @@ def build_full_market_coverage(
     assumption_rows = _load(root / valuation_assumptions_path, default=[])
     dcf_policy = _load(root / dcf_policy_path)
 
+
     if not all(
         isinstance(rows, list)
         for rows in (
@@ -1153,9 +1155,16 @@ def build_full_market_coverage(
                 "normalized_peg_growth": {"status": "unavailable", "value": None},
                 "forward_eps_growth": {"status": "unavailable", "value": None},
             }
+        valuation_fin, bank_normalization = normalize_bank_inputs(
+            company_id=company_id,
+            ticker=ticker,
+            financials=fin,
+            snapshot=snapshot_row,
+        )
+
         unified = build_unified_valuation(
             symbol=ticker,
-            financials=fin,
+            financials=valuation_fin,
             estimates=peg_estimates,
             assumptions=company_assumptions,
             assumption_roles=company_assumption_roles,
@@ -1207,12 +1216,36 @@ def build_full_market_coverage(
 
         valuation_horizons = _dual_fy_seven_models(
             snapshot_row,
-            fin,
+            valuation_fin,
             company_assumptions,
             market,
             dcf_policy,
             ev_ebitda_model=unified["models"]["ev_ebitda"],
         )
+        # BANK_DUAL_FY_NORMALIZATION
+        if bank_normalization and bank_normalization.get('applied_metrics'):
+            from copy import deepcopy as _bank_copy
+            for _basis in ('CURRENT_FY', 'NEXT_FY'):
+                _forecast = valuation_horizons.get(_basis) or {}
+                if _forecast.get('eps') is None or _forecast.get('revenue') is None:
+                    continue
+                _est = _bank_copy(peg_estimates)
+                for _key, _field in (('forward_eps', 'eps'), ('forward_revenue', 'revenue')):
+                    _est[_key] = {**(_est.get(_key) or {}),
+                        'status': 'ready',
+                        'value': str(_forecast[_field]),
+                        'forecast_basis': _basis,
+                        'fiscal_period': _basis}
+                _forecast['unified_valuation'] = build_unified_valuation(
+                    symbol=ticker,
+                    financials=valuation_fin,
+                    estimates=_est,
+                    assumptions=company_assumptions,
+                    assumption_roles=company_assumption_roles,
+                    dcf_policy=dcf_policy,
+                    reference_price={'value': market.get('current_price'), 'currency': market.get('currency'), 'as_of_date': market.get('as_of_date'), 'source': 'full_market_coverage.market'},
+                )
+                _forecast['unified_fair_value'] = _forecast['unified_valuation']['headline']['base_fair_value']
 
 
 
@@ -1264,6 +1297,8 @@ def build_full_market_coverage(
                 "total_model_count": 7,
                 "fair_value": aggregate["fair_value"],
                 "unified_contract": unified,
+                **({"bank_normalization": bank_normalization}
+                   if bank_normalization is not None else {}),
                 "aggregation_version": "unified-dynamic-weight.v1",
                 "routing_version": "unified-valuation-routing.v1",
                 "routing": {
