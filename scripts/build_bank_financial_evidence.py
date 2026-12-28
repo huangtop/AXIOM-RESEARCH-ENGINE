@@ -58,6 +58,7 @@ def main():
         }
 
     updated = 0
+    skipped = 0
     cutoff = date.today().isoformat()
 
     try:
@@ -68,17 +69,23 @@ def main():
             raw = None
 
             if archive and filename in members:
-                raw = json.loads(
-                    archive.read(members[filename])
-                )
-            elif local.is_file():
-                raw = json.loads(local.read_text())
+                try:
+                    raw = json.loads(
+                        archive.read(members[filename])
+                    )
+                except (KeyError, ValueError, UnicodeError):
+                    raw = None
 
-            if raw is None:
+            if not norm.valid_companyfacts(raw, cik):
+                if local.is_file():
+                    try:
+                        raw = json.loads(local.read_text())
+                    except (OSError, ValueError, UnicodeError):
+                        raw = None
+
+            if not norm.valid_companyfacts(raw, cik):
+                skipped += 1
                 continue
-
-            if int(raw["cik"]) != int(cik):
-                raise ValueError("SEC identity mismatch")
 
             gaap = raw.get("facts", {}).get("us-gaap", {})
 
@@ -140,6 +147,7 @@ def main():
 
     print("SEC evidence companies:", len(companies))
     print("SEC evidence updated:", updated)
+    print("SEC evidence unavailable or invalid:", skipped)
     print("SEC evidence size MiB:",
           round(output.stat().st_size / 1024**2, 2))
 

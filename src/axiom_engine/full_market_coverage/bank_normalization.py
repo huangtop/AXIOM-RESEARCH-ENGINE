@@ -81,6 +81,18 @@ def _persisted_companyfacts():
     return payload["companies"]
 
 
+def valid_companyfacts(raw, cik):
+    if not isinstance(raw, dict):
+        return False
+    try:
+        return (
+            int(raw.get("cik")) == int(cik)
+            and isinstance(raw.get("facts"), dict)
+        )
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
 def load_companyfacts(cik):
     filename = f"CIK{cik}.json"
 
@@ -91,16 +103,24 @@ def load_companyfacts(cik):
                 f"companyfacts/{filename}",
             ):
                 try:
-                    return json.loads(archive.read(member))
-                except KeyError:
+                    raw = json.loads(archive.read(member))
+                except (KeyError, ValueError, UnicodeError):
                     continue
+
+                if valid_companyfacts(raw, cik):
+                    return raw
 
     path = CACHE / filename
     if path.is_file():
-        return json.loads(path.read_text())
+        try:
+            raw = json.loads(path.read_text())
+            if valid_companyfacts(raw, cik):
+                return raw
+        except (OSError, ValueError, UnicodeError):
+            pass
 
-    return _persisted_companyfacts().get(cik)
-
+    raw = _persisted_companyfacts().get(cik)
+    return raw if valid_companyfacts(raw, cik) else None
 
 
 def normalize_bank_inputs(
@@ -136,7 +156,7 @@ def normalize_bank_inputs(
     raw = load_companyfacts(cik)
     if raw is None:
         return missing("missing_sec_companyfacts")
-    if int(raw["cik"]) != int(cik):
+    if not valid_companyfacts(raw, cik):
         return missing("sec_identity_mismatch")
 
     facts = raw.get("facts", {}).get("us-gaap", {})
